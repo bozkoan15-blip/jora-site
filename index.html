@@ -1883,7 +1883,59 @@
 
       grid.appendChild(card);
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }/* =====================================================================
+6. АВТООБНОВЛЕНИЕ НОВОСТЕЙ ИЗ news.json (GitHub Actions)
+       ===================================================================== */
+    async function loadAutoNews() {
+      try {
+        const res = await fetch(`news.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
+
+        const grid = document.querySelector('.news-grid');
+        if (!grid) return;
+
+        grid.innerHTML = '';
+        data.items.slice(0, 3).forEach((item, idx) => {
+          const key = `news${idx + 1}`;
+          modalData[key] = {
+            chip: `${item.chip} • ${item.source}`,
+            chipClass: item.chipClass || 'chip-blue',
+            title: item.title,
+            html: `
+              <p>${item.summary}</p>
+              <div style="margin-top: 12px;">
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-tonal" style="text-decoration: none;">
+                  Открыть источник (${item.source}) ↗
+                </a>
+              </div>
+            `
+          };
+
+          const card = document.createElement('article');
+          card.className = 'm3-card ripple-target';
+          card.setAttribute('onclick', `openModal('${key}')`);
+          card.innerHTML = `
+            <div>
+              <div class="news-shape" style="background: ${item.bg}; color: ${item.color};">${item.emoji}</div>
+              <div class="card-top">
+                <span class="chip ${item.chipClass}">${item.chip}</span>
+                <span class="source-tag">${item.source}</span>
+              </div>
+              <h3>${item.title}</h3>
+              <p>${item.summary}</p>
+            </div>
+            <div class="card-footer"><span>Подробнее</span><span>→</span></div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        // Если news.json ещё не создан, остаются стандартные карточки
+      }
     }
+
+    window.addEventListener('load', loadAutoNews);
   </script>
 </body>
 </html>
