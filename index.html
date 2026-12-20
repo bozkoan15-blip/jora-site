@@ -63,10 +63,10 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 20px 80px;
+      padding: 20px 20px 120px;
     }
 
-    /* NAV */
+    /* HEADER */
     .topbar {
       display: flex;
       align-items: center;
@@ -262,7 +262,7 @@
       min-height: 220px;
     }
 
-    /* LIQUID MORPH BLOB */
+    /* СПОКОЙНАЯ МОРФИНГ-ФИГУРА (БЕЗ РЕАКЦИИ НА НАЖАТИЕ) */
     .morph-blob {
       width: 220px;
       height: 220px;
@@ -272,19 +272,8 @@
       place-items: center;
       box-shadow: 0 22px 60px rgba(176, 165, 255, 0.26);
       animation: morphShape 9s ease-in-out infinite;
-      cursor: pointer;
+      pointer-events: none;
       user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      will-change: transform, border-radius;
-      transition: filter 0.2s ease;
-    }
-
-    .morph-blob:hover {
-      filter: brightness(1.05);
-    }
-
-    .morph-blob.liquid-jiggle {
-      animation: liquidJiggle 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes morphShape {
@@ -293,41 +282,9 @@
       66% { border-radius: 46% 54% 64% 36% / 36% 52% 48% 64%; }
     }
 
-    @keyframes liquidJiggle {
-      0% {
-        transform: scale(1, 1) skew(0deg, 0deg);
-        border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%;
-      }
-      14% {
-        transform: scale(1.22, 0.78) skew(6deg, -4deg);
-        border-radius: 64% 36% 28% 72% / 62% 30% 70% 38%;
-      }
-      29% {
-        transform: scale(0.84, 1.18) skew(-6deg, 5deg);
-        border-radius: 28% 72% 65% 35% / 34% 68% 32% 66%;
-      }
-      46% {
-        transform: scale(1.12, 0.89) skew(4deg, -3deg);
-        border-radius: 56% 44% 36% 64% / 58% 40% 60% 42%;
-      }
-      63% {
-        transform: scale(0.93, 1.08) skew(-3deg, 2deg);
-        border-radius: 38% 62% 55% 45% / 40% 58% 42% 60%;
-      }
-      80% {
-        transform: scale(1.04, 0.96) skew(1.5deg, -1deg);
-        border-radius: 46% 54% 48% 52% / 48% 44% 56% 52%;
-      }
-      100% {
-        transform: scale(1, 1) skew(0deg, 0deg);
-        border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%;
-      }
-    }
-
     .morph-text {
       text-align: center;
       color: #15141c;
-      pointer-events: none;
     }
 
     .morph-text .logo-big {
@@ -611,7 +568,7 @@
     /* TOAST */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--surface-elevated);
@@ -633,97 +590,131 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* MINIMALIST INDIE BURMESE CAT */
-    .cat-mascot {
+    /* КОТ, ГУЛЯЮЩИЙ ПО НИЖНЕЙ ГРАНИ */
+    .cat-walker {
       position: fixed;
+      bottom: 2px;
       left: 0;
-      top: 0;
-      width: 88px;
-      height: 92px;
+      width: 90px;
+      height: 82px;
       z-index: 90;
-      pointer-events: auto;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transform: translate3d(120px, 120px, 0);
       will-change: transform;
       transition: opacity 0.25s ease;
     }
 
-    .cat-mascot.hidden-cat {
+    .cat-walker.hidden-cat {
       opacity: 0;
       pointer-events: none;
     }
 
-    .cat-inner {
+    .cat-stage {
       width: 100%;
       height: 100%;
       position: relative;
       transform-origin: center bottom;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cat-mascot.jumping .cat-inner {
-      animation: catHop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    .cat-walker.facing-left svg {
+      transform: scaleX(-1);
     }
 
-    @keyframes catHop {
+    .cat-walker.walking .cat-stage {
+      animation: catWalkBob 0.36s ease-in-out infinite alternate;
+    }
+
+    @keyframes catWalkBob {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-4px); }
+    }
+
+    .cat-walker.walking .cat-paw-l {
+      animation: pawStep 0.36s ease-in-out infinite alternate;
+    }
+
+    .cat-walker.walking .cat-paw-r {
+      animation: pawStep 0.36s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes pawStep {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-3.5px); }
+    }
+
+    .cat-walker.excited .cat-stage {
+      animation: catJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes catJump {
       0% { transform: translateY(0) scale(1, 1); }
-      35% { transform: translateY(-16px) scale(0.92, 1.09); }
-      70% { transform: translateY(-4px) scale(1.06, 0.94); }
+      30% { transform: translateY(-20px) scale(0.92, 1.1); }
+      62% { transform: translateY(-6px) scale(1.06, 0.94); }
       100% { transform: translateY(0) scale(1, 1); }
     }
 
+    .cat-walker.purring .cat-stage {
+      animation: catPurr 0.16s ease-in-out infinite alternate;
+    }
+
+    @keyframes catPurr {
+      from { transform: rotate(-2.5deg) scale(1.04); }
+      to { transform: rotate(2.5deg) scale(1.05); }
+    }
+
     .cat-tail {
-      transform-origin: 64px 66px;
-      animation: tailSway 3.4s ease-in-out infinite;
+      transform-origin: 64px 58px;
+      animation: tailSway 2.8s ease-in-out infinite;
     }
 
     @keyframes tailSway {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(18deg); }
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(16deg); }
     }
 
-    .cat-eyes-closed { opacity: 0; }
-    .cat-mascot.sleeping .cat-eyes-open { opacity: 0; }
-    .cat-mascot.sleeping .cat-eyes-closed { opacity: 1; }
-    .cat-mascot.sleeping .cat-tail { animation-duration: 8s; }
+    .cat-eyes-closed, .cat-eyes-happy { opacity: 0; }
 
-    .cat-blep {
-      opacity: 0;
-      transition: opacity 0.16s ease;
-    }
+    .cat-walker.sleeping .cat-eyes-open,
+    .cat-walker.sleeping .cat-eyes-happy { opacity: 0; }
+    .cat-walker.sleeping .cat-eyes-closed { opacity: 1; }
+    .cat-walker.sleeping .cat-tail { animation-duration: 7s; }
 
-    .cat-mascot.blepping .cat-blep,
-    .cat-mascot:hover .cat-blep {
-      opacity: 1;
-    }
+    .cat-walker.happy .cat-eyes-open { opacity: 0; }
+    .cat-walker.happy .cat-eyes-happy { opacity: 1; }
+
+    .cat-blep { opacity: 0; transition: opacity 0.15s ease; }
+    .cat-walker.blepping .cat-blep,
+    .cat-walker:hover .cat-blep { opacity: 1; }
 
     .cat-bubble {
       position: absolute;
-      top: -26px;
+      bottom: 84px;
       left: 50%;
-      transform: translateX(-50%) translateY(6px);
+      transform: translateX(-50%) translateY(6px) scale(0.9);
       background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--outline-subtle);
-      border-radius: 10px;
-      padding: 3px 9px;
-      font-size: 11px;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .cat-bubble.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     .cat-zzz {
       position: absolute;
-      top: -16px;
+      bottom: 74px;
       right: 4px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
@@ -733,7 +724,7 @@
       pointer-events: none;
     }
 
-    .cat-mascot.sleeping .cat-zzz {
+    .cat-walker.sleeping .cat-zzz {
       animation: zzzFloat 2.4s ease-in-out infinite;
     }
 
@@ -741,6 +732,19 @@
       0% { opacity: 0; transform: translate(0, 6px); }
       40% { opacity: 1; }
       100% { opacity: 0; transform: translate(8px, -16px); }
+    }
+
+    .cat-fx {
+      position: fixed;
+      z-index: 95;
+      font-size: 16px;
+      pointer-events: none;
+      animation: fxRise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes fxRise {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -54px) scale(1.25); }
     }
 
     @media (max-width: 780px) {
@@ -787,7 +791,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="morph-blob" id="heroBlob" title="Нажми — я жидкий!">
+        <div class="morph-blob" id="heroBlob">
           <div class="morph-text">
             <span class="logo-big">JORa</span>
             <span>AI STUDIO</span>
@@ -851,46 +855,52 @@
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
-  <!-- MINIMALIST INDIE BURMESE CAT -->
-  <div class="cat-mascot" id="catMascot" title="Кот">
+  <!-- КОТ НА НИЖНЕЙ ГРАНИ -->
+  <div class="cat-walker" id="catWalker" title="Погладь меня">
     <div class="cat-bubble" id="catBubble">мяу</div>
     <div class="cat-zzz">zZz</div>
-    <div class="cat-inner">
-      <svg viewBox="0 0 92 94" width="88" height="92" xmlns="http://www.w3.org/2000/svg">
-        <!-- Хвост: простая выразительная линия -->
+    <div class="cat-stage">
+      <svg viewBox="0 0 92 84" width="90" height="82" xmlns="http://www.w3.org/2000/svg">
+        <!-- Хвостик -->
         <g class="cat-tail">
-          <path d="M62 67 C78 66 84 52 79 38" fill="none" stroke="#2f1c14" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M62 59 C78 58 84 44 79 30" fill="none" stroke="#2f1c14" stroke-width="6.5" stroke-linecap="round"/>
         </g>
-        <!-- Силуэт тела (плоский, без ИИ-глянца) -->
-        <path d="M26 76 C24 58 30 46 44 46 C58 46 66 58 64 76 Z" fill="#3a2319"/>
-        <!-- Лапки -->
-        <rect x="29" y="74" width="10" height="7" rx="3.5" fill="#22130d"/>
-        <rect x="50" y="74" width="10" height="7" rx="3.5" fill="#22130d"/>
-        <!-- Голова с острыми ушами (единый живой контур) -->
-        <path d="M22 44 L19 19 L34 29 C38 27 50 27 54 29 L69 19 L66 44 C66 56 56 61 44 61 C32 61 22 56 22 44 Z" fill="#3d251b"/>
-        <!-- Тёмная бурманская маска на мордочке -->
-        <ellipse cx="44" cy="49" rx="13" ry="9" fill="#26150f"/>
-        <!-- Открытые прищуренные янтарные глаза -->
-        <g class="cat-eyes-open">
-          <path d="M29 41 L40 43 C39 46.5 31 46.5 29 41 Z" fill="#d9ee3f"/>
-          <path d="M59 41 L48 43 C49 46.5 57 46.5 59 41 Z" fill="#d9ee3f"/>
-          <rect class="cat-pupil" x="33.8" y="41.4" width="2.2" height="4.4" rx="1" fill="#14110f"/>
-          <rect class="cat-pupil" x="52.0" y="41.4" width="2.2" height="4.4" rx="1" fill="#14110f"/>
+        <!-- Тело -->
+        <path d="M26 70 C24 52 30 40 44 40 C58 40 66 52 64 70 Z" fill="#3a2319"/>
+        <!-- Лапки (шагают) -->
+        <rect class="cat-paw-l" x="29" y="68" width="10" height="7" rx="3.5" fill="#22130d"/>
+        <rect class="cat-paw-r" x="50" y="68" width="10" height="7" rx="3.5" fill="#22130d"/>
+        <!-- Голова с острыми ушами -->
+        <g class="cat-head">
+          <path d="M22 38 L19 13 L34 23 C38 21 50 21 54 23 L69 13 L66 38 C66 50 56 55 44 55 C32 55 22 50 22 38 Z" fill="#3d251b"/>
+          <ellipse cx="44" cy="43" rx="13" ry="9" fill="#26150f"/>
+          <!-- Обычные янтарные глаза -->
+          <g class="cat-eyes-open">
+            <path d="M29 35 L40 37 C39 40.5 31 40.5 29 35 Z" fill="#d9ee3f"/>
+            <path d="M59 35 L48 37 C49 40.5 57 40.5 59 35 Z" fill="#d9ee3f"/>
+            <rect class="cat-pupil" x="33.8" y="35.4" width="2.2" height="4.4" rx="1" fill="#14110f"/>
+            <rect class="cat-pupil" x="52.0" y="35.4" width="2.2" height="4.4" rx="1" fill="#14110f"/>
+          </g>
+          <!-- Счастливые глаза ^ ^ -->
+          <g class="cat-eyes-happy">
+            <path d="M29 38 Q34 32 39 38" fill="none" stroke="#d9ee3f" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M49 38 Q54 32 59 38" fill="none" stroke="#d9ee3f" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <!-- Спящие глаза -->
+          <g class="cat-eyes-closed">
+            <path d="M29 37 Q34 40 39 37" fill="none" stroke="#160c08" stroke-width="2" stroke-linecap="round"/>
+            <path d="M49 37 Q54 40 59 37" fill="none" stroke="#160c08" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <!-- Нос -->
+          <path d="M41.5 41.5 L46.5 41.5 L44 44.5 Z" fill="#150b07"/>
+          <!-- Усики -->
+          <line x1="25" y1="43" x2="11" y2="41" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
+          <line x1="25" y1="46" x2="13" y2="48" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
+          <line x1="63" y1="43" x2="77" y2="41" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
+          <line x1="63" y1="46" x2="75" y2="48" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
+          <!-- Язычок -->
+          <path class="cat-blep" d="M42.5 46.5 C42.5 49.8 46.5 50 47 46.5 Z" fill="#eb8297"/>
         </g>
-        <!-- Закрытые глаза -->
-        <g class="cat-eyes-closed">
-          <path d="M29 43 Q34 46 39 43" fill="none" stroke="#160c08" stroke-width="2" stroke-linecap="round"/>
-          <path d="M49 43 Q54 46 59 43" fill="none" stroke="#160c08" stroke-width="2" stroke-linecap="round"/>
-        </g>
-        <!-- Нос -->
-        <path d="M41.5 47.5 L46.5 47.5 L44 50.5 Z" fill="#150b07"/>
-        <!-- Усики (минимализм) -->
-        <line x1="25" y1="49" x2="11" y2="47" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-        <line x1="25" y1="52" x2="13" y2="54" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-        <line x1="63" y1="49" x2="77" y2="47" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-        <line x1="63" y1="52" x2="75" y2="54" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-        <!-- Смешной язычок (чуть сбоку) -->
-        <path class="cat-blep" d="M42.5 52.5 C42.5 55.8 46.5 56 47 52.5 Z" fill="#eb8297"/>
       </svg>
     </div>
   </div>
@@ -946,6 +956,7 @@
 
     let currentProjectId = null;
     const chatHistories = {};
+    let triggerCatEmotion = () => {};
 
     /* 2. UI И УТИЛИТЫ */
     const toastEl = document.getElementById('toast');
@@ -973,7 +984,10 @@
       grid.querySelectorAll('.card').forEach(card => {
         card.addEventListener('click', () => {
           const item = newsItems.find(n => n.id === card.dataset.news);
-          if (item) openModal({ ...item, isProject: false });
+          if (item) {
+            openModal({ ...item, isProject: false });
+            triggerCatEmotion('о, новость!', 'excited');
+          }
         });
       });
     }
@@ -994,7 +1008,10 @@
       grid.querySelectorAll('.card').forEach(card => {
         card.addEventListener('click', () => {
           const item = projects.find(p => p.id === card.dataset.project);
-          if (item) openModal({ ...item, isProject: true });
+          if (item) {
+            openModal({ ...item, isProject: true });
+            triggerCatEmotion('ооо, железо!', 'happy');
+          }
         });
       });
     }
@@ -1002,6 +1019,7 @@
     function switchTab(tabName) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+      triggerCatEmotion(tabName === 'projects' ? 'в проекты!' : 'новости!', 'excited');
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -1015,19 +1033,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    /* ЖИДКАЯ ФИГУРА JORa ПРИ НАЖАТИИ */
-    const heroBlob = document.getElementById('heroBlob');
-    heroBlob.addEventListener('click', () => {
-      heroBlob.classList.remove('liquid-jiggle');
-      void heroBlob.offsetWidth; // перезапуск анимации
-      heroBlob.classList.add('liquid-jiggle');
-    });
-    heroBlob.addEventListener('animationend', (e) => {
-      if (e.animationName === 'liquidJiggle') {
-        heroBlob.classList.remove('liquid-jiggle');
-      }
-    });
-
     /* Тема */
     const themeToggle = document.getElementById('themeToggle');
     themeToggle.addEventListener('click', () => {
@@ -1035,9 +1040,10 @@
       const isDark = html.getAttribute('data-theme') !== 'light';
       html.setAttribute('data-theme', isDark ? 'light' : 'dark');
       themeToggle.textContent = isDark ? '🌙' : '☀️';
+      triggerCatEmotion(isDark ? 'ой, светло!' : 'темнота, кайф', 'excited');
     });
 
-    /* Ключ Gemini API (хранится только локально) */
+    /* Ключ Gemini API */
     document.getElementById('keyBtn').addEventListener('click', () => {
       const current = localStorage.getItem('jora_gemini_key') || '';
       const next = prompt(
@@ -1137,6 +1143,7 @@
         renderProjects();
         input.value = '';
         showToast('✨ Новый девайс добавлен в список!');
+        triggerCatEmotion('новый девайс!', 'happy');
       } catch (e) {
         showToast('Ошибка ключа API — проверь ключ.');
       } finally {
@@ -1171,68 +1178,98 @@
       if (e.key === 'Enter') document.getElementById('chatSendBtn').click();
     });
 
-    /* 4. КОТ-МАСКОТ */
-    (function initCatMascot() {
-      const cat = document.getElementById('catMascot');
+    /* 4. КОТ, ГУЛЯЮЩИЙ ПО НИЖНЕЙ ГРАНИ И СМОТРЯЩИЙ НА КУРСОР */
+    (function initBottomCat() {
+      const cat = document.getElementById('catWalker');
       const bubble = document.getElementById('catBubble');
       const toggleBtn = document.getElementById('catToggle');
       const pupils = cat.querySelectorAll('.cat-pupil');
 
       let enabled = true;
-      let targetX = Math.max(40, window.innerWidth - 140);
-      let targetY = Math.max(120, window.innerHeight - 150);
-      let curX = targetX;
-      let curY = targetY;
+      let x = Math.max(40, window.innerWidth * 0.65);
+      let targetX = Math.max(40, window.innerWidth * 0.25);
+      let facingLeft = true;
       let idleTimer = null;
       let bubbleTimer = null;
+      let pauseTimer = 0;
 
-      const phrases = ['мяу', 'мррр', 'норм тема', 'олли топ', 'чё тыкаешь'];
+      const clickPhrases = ['ого!', 'прыг!', 'чё кликаешь?', 'мяу!', 'заметил!'];
+      const petPhrases = ['мррр…', 'ещё погладь!', 'кайф~', 'мяу <3', 'я хороший кот'];
 
       function say(text) {
         bubble.textContent = text;
         bubble.classList.add('show');
         clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1500);
+        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1600);
       }
 
-      function resetSleepTimer() {
+      function spawnFx(symbol) {
+        const rect = cat.getBoundingClientRect();
+        const el = document.createElement('div');
+        el.className = 'cat-fx';
+        el.textContent = symbol;
+        el.style.left = (rect.left + rect.width / 2) + 'px';
+        el.style.top = (rect.top + 10) + 'px';
+        el.style.setProperty('--dx', (Math.random() * 44 - 22) + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 880);
+      }
+
+      function wakeUp() {
         cat.classList.remove('sleeping');
         clearTimeout(idleTimer);
-        idleTimer = setTimeout(() => cat.classList.add('sleeping'), 6000);
+        idleTimer = setTimeout(() => {
+          cat.classList.add('sleeping');
+          cat.classList.remove('walking');
+        }, 8000);
       }
 
+      triggerCatEmotion = (text, mood = 'excited') => {
+        if (!enabled) return;
+        wakeUp();
+        cat.classList.remove('excited', 'happy', 'purring', 'blepping');
+        void cat.offsetWidth;
+        if (mood === 'happy') {
+          cat.classList.add('happy', 'purring', 'blepping');
+          spawnFx('✨');
+          setTimeout(() => cat.classList.remove('happy', 'purring', 'blepping'), 1200);
+        } else {
+          cat.classList.add('excited');
+          setTimeout(() => cat.classList.remove('excited'), 520);
+        }
+        if (text) say(text);
+      };
+
+      /* Слежение зрачками за курсором */
       window.addEventListener('mousemove', (e) => {
         if (!enabled) return;
-        targetX = Math.min(Math.max(10, e.clientX + 24), window.innerWidth - 102);
-        targetY = Math.min(Math.max(80, e.clientY + 20), window.innerHeight - 108);
-
-        const dx = e.clientX - (curX + 44);
-        const dy = e.clientY - (curY + 42);
+        const rect = cat.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + 36;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
         const dist = Math.hypot(dx, dy) || 1;
-        const px = (dx / dist) * 1.8;
-        const py = (dy / dist) * 1.2;
+        const flip = facingLeft ? -1 : 1;
+        const px = (dx / dist) * 1.9 * flip;
+        const py = (dy / dist) * 1.3;
         pupils.forEach(p => p.setAttribute('transform', `translate(${px}, ${py})`));
-        resetSleepTimer();
+        wakeUp();
       });
 
+      /* Реакция на клики по сайту */
       window.addEventListener('click', (e) => {
-        if (!enabled || e.target.closest('#catMascot')) return;
-        cat.classList.remove('jumping');
-        void cat.offsetWidth;
-        cat.classList.add('jumping');
-        resetSleepTimer();
+        if (!enabled || e.target.closest('#catWalker') || e.target.closest('.card') || e.target.closest('.nav-btn') || e.target.closest('#themeToggle')) return;
+        triggerCatEmotion(clickPhrases[Math.floor(Math.random() * clickPhrases.length)], 'excited');
       });
 
+      /* Реакция на поглаживание самого кота */
       cat.addEventListener('click', (e) => {
         e.stopPropagation();
-        cat.classList.remove('jumping', 'blepping');
-        void cat.offsetWidth;
-        cat.classList.add('jumping', 'blepping');
-        say(phrases[Math.floor(Math.random() * phrases.length)]);
-        setTimeout(() => cat.classList.remove('blepping'), 1200);
-        resetSleepTimer();
+        triggerCatEmotion(petPhrases[Math.floor(Math.random() * petPhrases.length)], 'happy');
+        spawnFx('💖');
       });
 
+      /* Вкл/выкл кота */
       toggleBtn.addEventListener('click', () => {
         enabled = !enabled;
         cat.classList.toggle('hidden-cat', !enabled);
@@ -1240,17 +1277,35 @@
         showToast(enabled ? '🐾 Кот вернулся' : '🐾 Кот спрятан');
       });
 
-      function loop() {
-        curX += (targetX - curX) * 0.08;
-        curY += (targetY - curY) * 0.08;
-        cat.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
-        requestAnimationFrame(loop);
+      /* Патрулирование нижней грани */
+      function walkLoop() {
+        if (enabled && !cat.classList.contains('sleeping') && !cat.classList.contains('purring')) {
+          if (pauseTimer > 0) {
+            pauseTimer--;
+            cat.classList.remove('walking');
+          } else {
+            const diff = targetX - x;
+            if (Math.abs(diff) < 8) {
+              pauseTimer = 90 + Math.floor(Math.random() * 140);
+              const maxX = Math.max(60, window.innerWidth - 110);
+              targetX = 20 + Math.random() * maxX;
+            } else {
+              const speed = 1.05;
+              x += Math.sign(diff) * speed;
+              facingLeft = diff < 0;
+              cat.classList.toggle('facing-left', facingLeft);
+              cat.classList.add('walking');
+            }
+          }
+        }
+        cat.style.transform = `translate3d(${x}px, 0, 0)`;
+        requestAnimationFrame(walkLoop);
       }
 
       renderNews();
       renderProjects();
-      resetSleepTimer();
-      loop();
+      wakeUp();
+      walkLoop();
     })();
   </script>
 </body>
