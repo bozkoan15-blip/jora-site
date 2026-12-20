@@ -983,11 +983,11 @@
       </nav>
   
 
-      <button class="theme-btn ripple-target" id="themeBtn" onclick="toggleTheme()" title="Переключить тему" aria-label="Переключить тему">
-        <span id="themeIcon">☀️</span>
-      </button>
-      <button class="theme-btn ripple-target" id="apiKeyBtn" onclick="openApiKeyModal()" title="Настроить Gemini API-ключ" aria-label="Настроить API-ключ">
+    <button class="theme-btn ripple-target" id="apiKeyBtn" onclick="openApiKeyModal()" title="Настроить Gemini API-ключ">
         <span id="apiKeyIcon">🔑</span>
+      </button>
+      <button class="theme-btn ripple-target" id="themeBtn" onclick="toggleTheme()" title="Переключить тему">
+        <span id="themeIcon">🌞</span>
       </button>
     </header>
   </div>
@@ -997,15 +997,15 @@
     <section class="tab-panel active" id="panel-news">
       <div class="hero-card">
         <div>
-          <div class="hero-eyebrow">✦ Material 3 Expressive &bull; Авто-сбор через agent.py</div>
-          <h1 class="hero-title">Технологии,<br><span class="hero-gradient">железо и ИИ</span></h1>
-          <p class="hero-desc">
-            Твой личный техно-портал JORa. Новости собираются автоматически, проекты получают инженерные расчёты, а любую новую идею девайса ИИ допилит прямо здесь.
-          </p>
-          <div class="hero-actions">
-            <button class="btn-pill btn-primary ripple-target" onclick="switchTab('phones')">Выбрать смартфон →</button>
-            <button class="btn-pill btn-tonal ripple-target" onclick="switchTab('report')">Читать daily_report.md</button>
-          </div>
+          <div class="hero-eyebrow">&#10022; Material 3 Expressive &bull; Авто-сбор через GitHub Actions</div>
+      <h1 class="hero-title">Технологии,<br><span class="hero-gradient">железо и ИИ</span></h1>
+      <p class="hero-desc">
+        Личный техно-портал JORa: свежие новости из русскоязычных редакций, пошаговые гайды и автообновляемый каталог смартфонов.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-pill btn-primary ripple-target" onclick="switchTab('phones')">Выбрать смартфон &rarr;</button>
+       <button class="btn-pill btn-tonal ripple-target" onclick="switchTab('report')">Смотреть гайды</button>
+      </div>
         </div>
 
         <div class="hero-visual">
