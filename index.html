@@ -980,7 +980,9 @@
         <button class="nav-tab active ripple-target" data-tab="news" onclick="switchTab('news')">Новости</button>
         <button class="nav-tab ripple-target" data-tab="projects" onclick="switchTab('projects')">Авторские проекты</button>
         <button class="nav-tab ripple-target" data-tab="report" onclick="switchTab('report')">Свежий отчёт</button>
+        <button class="nav-tab ripple-target" data-tab="phones" onclick="switchTab('phones')">Смартфоны</button> 
       </nav>
+  
 
       <button class="theme-btn ripple-target" id="themeBtn" onclick="toggleTheme()" title="Переключить тему" aria-label="Переключить тему">
         <span id="themeIcon">☀️</span>
@@ -1883,9 +1885,77 @@
 
       grid.appendChild(card);
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }/* =====================================================================
-6. АВТООБНОВЛЕНИЕ НОВОСТЕЙ ИЗ news.json (GitHub Actions)
+    }
+/* =====================================================================
+6. АВТООБНОВЛЕНИЕ НОВОСТЕЙ + ФИЛЬТРЫ ПО КАТЕГОРИЯМ
        ===================================================================== */
+    let allAutoNews = [];
+
+    function renderNews(filter = 'all') {
+      const grid = document.querySelector('.news-grid');
+      if (!grid) return;
+
+      const list = filter === 'all'
+        ? allAutoNews
+        : allAutoNews.filter(item => item.category === filter);
+
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color: var(--on-surface-muted); grid-column: 1 / -1;">В этой категории пока нет свежих новостей.</p>`;
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const key = `news_dyn_${idx}`;
+        modalData[key] = {
+          chip: `${item.chip} • ${item.source}`,
+          chipClass: item.chipClass || 'chip-blue',
+          title: item.title,
+          html: `
+            <p>${item.summary}</p>
+            <div style="margin-top: 12px;">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-tonal" style="text-decoration: none;">
+                Открыть источник (${item.source}) ↗
+              </a>
+            </div>
+          `
+        };
+
+        const card = document.createElement('article');
+        card.className = 'm3-card ripple-target';
+        card.setAttribute('onclick', `openModal('${key}')`);
+        card.innerHTML = `
+          <div>
+            <div class="news-shape" style="background: ${item.bg}; color: ${item.color};">${item.emoji}</div>
+            <div class="card-top">
+              <span class="chip ${item.chipClass}">${item.chip}</span>
+              <span class="source-tag">${item.source}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div class="card-footer"><span>Подробнее</span><span>→</span></div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterNews(cat, btn) {
+      document.querySelectorAll('#newsFilters button').forEach(b => {
+        b.className = 'chip ripple-target';
+        b.style.border = '1px solid var(--outline-subtle)';
+        b.style.background = 'var(--surface-elevated)';
+        b.style.color = 'var(--on-surface-muted)';
+      });
+      if (btn) {
+        btn.className = 'chip chip-blue ripple-target';
+        btn.style.border = 'none';
+        btn.style.background = '';
+        btn.style.color = '';
+      }
+      renderNews(cat);
+    }
+
     async function loadAutoNews() {
       try {
         const res = await fetch(`news.json?t=${Date.now()}`);
@@ -1893,49 +1963,155 @@
         const data = await res.json();
         if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
 
-        const grid = document.querySelector('.news-grid');
-        if (!grid) return;
-
-        grid.innerHTML = '';
-        data.items.slice(0, 3).forEach((item, idx) => {
-          const key = `news${idx + 1}`;
-          modalData[key] = {
-            chip: `${item.chip} • ${item.source}`,
-            chipClass: item.chipClass || 'chip-blue',
-            title: item.title,
-            html: `
-              <p>${item.summary}</p>
-              <div style="margin-top: 12px;">
-                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-tonal" style="text-decoration: none;">
-                  Открыть источник (${item.source}) ↗
-                </a>
-              </div>
-            `
-          };
-
-          const card = document.createElement('article');
-          card.className = 'm3-card ripple-target';
-          card.setAttribute('onclick', `openModal('${key}')`);
-          card.innerHTML = `
-            <div>
-              <div class="news-shape" style="background: ${item.bg}; color: ${item.color};">${item.emoji}</div>
-              <div class="card-top">
-                <span class="chip ${item.chipClass}">${item.chip}</span>
-                <span class="source-tag">${item.source}</span>
-              </div>
-              <h3>${item.title}</h3>
-              <p>${item.summary}</p>
-            </div>
-            <div class="card-footer"><span>Подробнее</span><span>→</span></div>
-          `;
-          grid.appendChild(card);
-        });
-      } catch (err) {
-        // Если news.json ещё не создан, остаются стандартные карточки
-      }
+        allAutoNews = data.items;
+        const tag = document.getElementById('newsUpdatedTag');
+        if (tag && data.updatedAt) tag.textContent = `Обновлено: ${data.updatedAt}`;
+        renderNews('all');
+      } catch (err) {}
     }
 
-    window.addEventListener('load', loadAutoNews);
+    /* =====================================================================
+7. КАТАЛОГ СМАРТФОНОВ (БРЕНДЫ, СЕРИИ, ЦЕНЫ В USD, ССЫЛКИ)
+       ===================================================================== */
+    const phonesCatalog = [
+      {
+        brand: 'Google', series: 'Pixel 9', model: 'Pixel 9', price: '$799',
+        specs: 'Tensor G4 • 6.3" OLED 120Hz • 12/128 ГБ • IP68',
+        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=Google+Pixel+9',
+        url: 'https://store.google.com/product/pixel_9'
+      },
+      {
+        brand: 'Google', series: 'Pixel 9', model: 'Pixel 9 Pro', price: '$999',
+        specs: 'Tensor G4 • 6.3" LTPO • Тройная камера • 16/128 ГБ',
+        image: 'https://placehold.co/600x400/1e1f20/d0bcff?text=Pixel+9+Pro',
+        url: 'https://store.google.com/product/pixel_9_pro'
+      },
+      {
+        brand: 'Google', series: 'Pixel A', model: 'Pixel 9a', price: '$499',
+        specs: 'Tensor G4 • 6.3" OLED 120Hz • 5100 мАч',
+        image: 'https://placehold.co/600x400/1e1f20/a6e3a1?text=Pixel+9a',
+        url: 'https://store.google.com/category/phones'
+      },
+      {
+        brand: 'Apple', series: 'iPhone 16', model: 'iPhone 16', price: '$799',
+        specs: 'A18 • 6.1" OLED • Action Button • Camera Control',
+        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=iPhone+16',
+        url: 'https://www.apple.com/iphone-16/'
+      },
+      {
+        brand: 'Apple', series: 'iPhone 16', model: 'iPhone 16 Pro', price: '$999',
+        specs: 'A18 Pro • Титан • 6.3" ProMotion 120Hz • 5x зум',
+        image: 'https://placehold.co/600x400/1e1f20/ffb77c?text=iPhone+16+Pro',
+        url: 'https://www.apple.com/iphone-16-pro/'
+      },
+      {
+        brand: 'Samsung', series: 'Galaxy S', model: 'Galaxy S25', price: '$799',
+        specs: 'Snapdragon 8 Elite • 6.2" AMOLED 120Hz • Galaxy AI',
+        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=Galaxy+S25',
+        url: 'https://www.samsung.com/us/smartphones/galaxy-s25/'
+      },
+      {
+        brand: 'Samsung', series: 'Galaxy S', model: 'Galaxy S25 Ultra', price: '$1299',
+        specs: 'Snapdragon 8 Elite • 6.9" • 200 МП • S Pen',
+        image: 'https://placehold.co/600x400/1e1f20/d0bcff?text=Galaxy+S25+Ultra',
+        url: 'https://www.samsung.com/us/smartphones/galaxy-s25-ultra/'
+      },
+      {
+        brand: 'Samsung', series: 'Galaxy A', model: 'Galaxy A55 5G', price: '$399',
+        specs: 'Exynos 1480 • 6.6" AMOLED 120Hz • 5000 мАч',
+        image: 'https://placehold.co/600x400/1e1f20/a6e3a1?text=Galaxy+A55',
+        url: 'https://www.samsung.com/us/smartphones/'
+      },
+      {
+        brand: 'Xiaomi', series: 'Xiaomi 15', model: 'Xiaomi 15', price: '$699',
+        specs: 'Snapdragon 8 Elite • 6.36" LTPO • Оптика Leica',
+        image: 'https://placehold.co/600x400/1e1f20/ffb77c?text=Xiaomi+15',
+        url: 'https://www.mi.com/global/'
+      },
+      {
+        brand: 'OnePlus', series: 'Number Series', model: 'OnePlus 13', price: '$899',
+        specs: 'Snapdragon 8 Elite • 6.82" • 6000 мАч • 100W',
+        image: 'https://placehold.co/600x400/1e1f20/f2b8b5?text=OnePlus+13',
+        url: 'https://www.oneplus.com/us/oneplus-13'
+      }
+    ];
+
+    let activePhoneBrand = 'Все';
+    let activePhoneSeries = 'Все';
+
+    function renderPhoneFilters() {
+      const brandWrap = document.getElementById('phoneBrandFilters');
+      const seriesWrap = document.getElementById('phoneSeriesFilters');
+      if (!brandWrap || !seriesWrap) return;
+
+      const brands = ['Все', ...new Set(phonesCatalog.map(p => p.brand))];
+      brandWrap.innerHTML = brands.map(b => {
+        const isActive = b === activePhoneBrand;
+        return `<button class="chip ${isActive ? 'chip-blue' : ''} ripple-target"
+          style="${isActive ? 'border: none;' : 'border: 1px solid var(--outline-subtle); background: var(--surface-elevated); color: var(--on-surface-muted);'}"
+          onclick="selectPhoneBrand('${b}')">${b}</button>`;
+      }).join('');
+
+      const brandItems = activePhoneBrand === 'Все'
+        ? phonesCatalog
+        : phonesCatalog.filter(p => p.brand === activePhoneBrand);
+      const seriesList = ['Все', ...new Set(brandItems.map(p => p.series))];
+
+      seriesWrap.innerHTML = seriesList.map(s => {
+        const isActive = s === activePhoneSeries;
+        return `<button class="chip ${isActive ? 'chip-lavender' : ''} ripple-target"
+          style="${isActive ? 'border: none;' : 'border: 1px solid var(--outline-subtle); background: var(--surface-elevated); color: var(--on-surface-muted);'}"
+          onclick="selectPhoneSeries('${s}')">${s}</button>`;
+      }).join('');
+    }
+
+    function selectPhoneBrand(brand) {
+      activePhoneBrand = brand;
+      activePhoneSeries = 'Все';
+      renderPhoneFilters();
+      renderPhones();
+    }
+
+    function selectPhoneSeries(series) {
+      activePhoneSeries = series;
+      renderPhoneFilters();
+      renderPhones();
+    }
+
+    function renderPhones() {
+      const grid = document.getElementById('phonesGrid');
+      if (!grid) return;
+
+      const filtered = phonesCatalog.filter(p =>
+        (activePhoneBrand === 'Все' || p.brand === activePhoneBrand) &&
+        (activePhoneSeries === 'Все' || p.series === activePhoneSeries)
+      );
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="m3-card">
+          <div>
+            <img src="${p.image}" alt="${p.model}" style="width: 100%; height: 170px; object-fit: cover; border-radius: 20px; margin-bottom: 14px; border: 1px solid var(--outline-subtle);">
+            <div class="card-top">
+              <span class="chip chip-lavender">${p.brand} • ${p.series}</span>
+              <span class="font-mono" style="font-weight: 700; color: var(--mint);">${p.price}</span>
+            </div>
+            <h3>${p.model}</h3>
+            <p>${p.specs}</p>
+          </div>
+          <div class="card-footer">
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: none; width: 100%; display: flex; justify-content: space-between;">
+              <span>Официальный сайт</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.addEventListener('load', () => {
+      loadAutoNews();
+      renderPhoneFilters();
+      renderPhones();
+    });
   </script>
 </body>
 </html>
