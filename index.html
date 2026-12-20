@@ -956,7 +956,35 @@
       .idea-form-grid { grid-template-columns: 1fr; }
       .calc-grid { grid-template-columns: 1fr; }
       .reader-body { padding: 20px; }
-    }
+ }
+
+.navbar {
+  min-height: 64px;
+  max-height: 64px;
+  align-items: center;
+}  
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.header-actions .theme-btn {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1;
+}
   </style>
 </head>
 <body>
