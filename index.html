@@ -1878,109 +1878,121 @@
     /* =====================================================================
 7. КАТАЛОГ СМАРТФОНОВ (БРЕНДЫ, СЕРИИ, ЦЕНЫ В USD, ССЫЛКИ)
        ===================================================================== */
-    const phonesCatalog = [
+let selectedBrand = 'Все';
+    let selectedSeries = 'Все';
+
+    let phonesCatalog = [
       {
-        brand: 'Google', series: 'Pixel 9', model: 'Pixel 9', price: '$799',
-        specs: 'Tensor G4 • 6.3" OLED 120Hz • 12/128 ГБ • IP68',
-        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=Google+Pixel+9',
-        url: 'https://store.google.com/product/pixel_9'
+        brand: 'Apple',
+        series: 'iPhone 17',
+        model: 'iPhone 17 Pro',
+        price: '$1099',
+        memory: '12 ГБ ОЗУ / 256–1024 ГБ',
+        cameras: '48 МП осн. + 48 МП ультраширик + 48 МП 5x телевик • 24 МП фронт.',
+        weight: '204 г',
+        colors: 'Titanium Black, Natural, White, Desert',
+        colorDots: ['#1e1e1e', '#a9a59d', '#f2f2ee', '#c5a88d'],
+        image: 'https://placehold.co/600x400/1e1f20/ffcc80?text=iPhone+17+Pro',
+        url: 'https://www.apple.com/iphone/'
       },
       {
-        brand: 'Google', series: 'Pixel 9', model: 'Pixel 9 Pro', price: '$999',
-        specs: 'Tensor G4 • 6.3" LTPO • Тройная камера • 16/128 ГБ',
-        image: 'https://placehold.co/600x400/1e1f20/d0bcff?text=Pixel+9+Pro',
-        url: 'https://store.google.com/product/pixel_9_pro'
+        brand: 'Apple',
+        series: 'iPhone 17',
+        model: 'iPhone 17 Air',
+        price: '$899',
+        memory: '8 ГБ ОЗУ / 128–512 ГБ',
+        cameras: '48 МП осн. • 24 МП фронт.',
+        weight: '145 г',
+        colors: 'Black, White, Sky Blue, Light Gold',
+        colorDots: ['#242426', '#f5f5f7', '#a8d0e6', '#e6d5b8'],
+        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=iPhone+17+Air',
+        url: 'https://www.apple.com/iphone/'
       },
       {
-        brand: 'Google', series: 'Pixel A', model: 'Pixel 9a', price: '$499',
-        specs: 'Tensor G4 • 6.3" OLED 120Hz • 5100 мАч',
-        image: 'https://placehold.co/600x400/1e1f20/a6e3a1?text=Pixel+9a',
-        url: 'https://store.google.com/category/phones'
-      },
-      {
-        brand: 'Apple', series: 'iPhone 16', model: 'iPhone 16', price: '$799',
-        specs: 'A18 • 6.1" OLED • Action Button • Camera Control',
-        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=iPhone+16',
-        url: 'https://www.apple.com/iphone-16/'
-      },
-      {
-        brand: 'Apple', series: 'iPhone 16', model: 'iPhone 16 Pro', price: '$999',
-        specs: 'A18 Pro • Титан • 6.3" ProMotion 120Hz • 5x зум',
-        image: 'https://placehold.co/600x400/1e1f20/ffb77c?text=iPhone+16+Pro',
-        url: 'https://www.apple.com/iphone-16-pro/'
-      },
-      {
-        brand: 'Samsung', series: 'Galaxy S', model: 'Galaxy S25', price: '$799',
-        specs: 'Snapdragon 8 Elite • 6.2" AMOLED 120Hz • Galaxy AI',
-        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=Galaxy+S25',
-        url: 'https://www.samsung.com/us/smartphones/galaxy-s25/'
-      },
-      {
-        brand: 'Samsung', series: 'Galaxy S', model: 'Galaxy S25 Ultra', price: '$1299',
-        specs: 'Snapdragon 8 Elite • 6.9" • 200 МП • S Pen',
-        image: 'https://placehold.co/600x400/1e1f20/d0bcff?text=Galaxy+S25+Ultra',
-        url: 'https://www.samsung.com/us/smartphones/galaxy-s25-ultra/'
-      },
-      {
-        brand: 'Samsung', series: 'Galaxy A', model: 'Galaxy A55 5G', price: '$399',
-        specs: 'Exynos 1480 • 6.6" AMOLED 120Hz • 5000 мАч',
-        image: 'https://placehold.co/600x400/1e1f20/a6e3a1?text=Galaxy+A55',
+        brand: 'Samsung',
+        series: 'Galaxy S',
+        model: 'Galaxy S26 Ultra',
+        price: '$1299',
+        memory: '12/16 ГБ ОЗУ / 256–1024 ГБ',
+        cameras: '200 МП осн. + 50 МП ультраширик + 50 МП 5x + 12 МП 3x • 12 МП фронт.',
+        weight: '214 г',
+        colors: 'Titanium Black, Gray, Silverblue, Jade',
+        colorDots: ['#1f2023', '#7f8285', '#9ab0c7', '#8fa89b'],
+        image: 'https://placehold.co/600x400/1e1f20/d0bcff?text=Galaxy+S26+Ultra',
         url: 'https://www.samsung.com/us/smartphones/'
       },
       {
-        brand: 'Xiaomi', series: 'Xiaomi 15', model: 'Xiaomi 15', price: '$699',
-        specs: 'Snapdragon 8 Elite • 6.36" LTPO • Оптика Leica',
-        image: 'https://placehold.co/600x400/1e1f20/ffb77c?text=Xiaomi+15',
+        brand: 'Google',
+        series: 'Pixel 10',
+        model: 'Pixel 10 Pro',
+        price: '$999',
+        memory: '16 ГБ ОЗУ / 128–1024 ГБ',
+        cameras: '50 МП осн. + 48 МП ультраширик + 48 МП 5x телевик • 42 МП фронт.',
+        weight: '199 г',
+        colors: 'Obsidian, Porcelain, Hazel, Indigo',
+        colorDots: ['#202124', '#f1eee8', '#9ea39a', '#5c6bc0'],
+        image: 'https://placehold.co/600x400/1e1f20/a5d6a7?text=Pixel+10+Pro',
+        url: 'https://store.google.com/category/phones'
+      },
+      {
+        brand: 'Xiaomi',
+        series: 'Xiaomi 16',
+        model: 'Xiaomi 16 Ultra',
+        price: '$1099',
+        memory: '16 ГБ ОЗУ / 512–1024 ГБ',
+        cameras: '50 МП 1" Leica + 50 МП ультраширик + 200 МП перископ • 32 МП фронт.',
+        weight: '222 г',
+        colors: 'Black, White, Classic Silver',
+        colorDots: ['#1c1c1e', '#f5f5f5', '#b0b3b8'],
+        image: 'https://placehold.co/600x400/1e1f20/ffcc80?text=Xiaomi+16+Ultra',
         url: 'https://www.mi.com/global/'
       },
       {
-        brand: 'OnePlus', series: 'Number Series', model: 'OnePlus 13', price: '$899',
-        specs: 'Snapdragon 8 Elite • 6.82" • 6000 мАч • 100W',
-        image: 'https://placehold.co/600x400/1e1f20/f2b8b5?text=OnePlus+13',
-        url: 'https://www.oneplus.com/us/oneplus-13'
+        brand: 'OnePlus',
+        series: 'OnePlus 14',
+        model: 'OnePlus 14',
+        price: '$899',
+        memory: '12/16 ГБ ОЗУ / 256–512 ГБ',
+        cameras: '50 МП осн. + 50 МП ультраширик + 50 МП 3x перископ • 32 МП фронт.',
+        weight: '208 г',
+        colors: 'Midnight Ocean, Black Eclipse, Arctic Dawn',
+        colorDots: ['#2c3e50', '#181818', '#e5e9ec'],
+        image: 'https://placehold.co/600x400/1e1f20/a8c7fa?text=OnePlus+14',
+        url: 'https://www.oneplus.com/'
       }
     ];
 
-    let activePhoneBrand = 'Все';
-    let activePhoneSeries = 'Все';
+    async function loadAutoPhones() {
+      try {
+        const res = await fetch(`phones.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          phonesCatalog = data;
+          renderPhoneFilters();
+          renderPhones();
+        }
+      } catch (err) {}
+    }
 
     function renderPhoneFilters() {
-      const brandWrap = document.getElementById('phoneBrandFilters');
-      const seriesWrap = document.getElementById('phoneSeriesFilters');
-      if (!brandWrap || !seriesWrap) return;
+      const brandBox = document.getElementById('phoneBrandFilters');
+      const seriesBox = document.getElementById('phoneSeriesFilters');
+      if (!brandBox || !seriesBox) return;
 
       const brands = ['Все', ...new Set(phonesCatalog.map(p => p.brand))];
-      brandWrap.innerHTML = brands.map(b => {
-        const isActive = b === activePhoneBrand;
-        return `<button class="chip ${isActive ? 'chip-blue' : ''} ripple-target"
-          style="${isActive ? 'border: none;' : 'border: 1px solid var(--outline-subtle); background: var(--surface-elevated); color: var(--on-surface-muted);'}"
-          onclick="selectPhoneBrand('${b}')">${b}</button>`;
-      }).join('');
+      brandBox.innerHTML = brands.map(b => `
+        <button class="chip ${selectedBrand === b ? 'chip-blue' : ''}" style="cursor:pointer; border:none;" onclick="selectedBrand='${b}'; selectedSeries='Все'; renderPhoneFilters(); renderPhones();">${b}</button>
+      `).join('');
 
-      const brandItems = activePhoneBrand === 'Все'
-        ? phonesCatalog
-        : phonesCatalog.filter(p => p.brand === activePhoneBrand);
-      const seriesList = ['Все', ...new Set(brandItems.map(p => p.series))];
-
-      seriesWrap.innerHTML = seriesList.map(s => {
-        const isActive = s === activePhoneSeries;
-        return `<button class="chip ${isActive ? 'chip-lavender' : ''} ripple-target"
-          style="${isActive ? 'border: none;' : 'border: 1px solid var(--outline-subtle); background: var(--surface-elevated); color: var(--on-surface-muted);'}"
-          onclick="selectPhoneSeries('${s}')">${s}</button>`;
-      }).join('');
-    }
-
-    function selectPhoneBrand(brand) {
-      activePhoneBrand = brand;
-      activePhoneSeries = 'Все';
-      renderPhoneFilters();
-      renderPhones();
-    }
-
-    function selectPhoneSeries(series) {
-      activePhoneSeries = series;
-      renderPhoneFilters();
-      renderPhones();
+      const seriesList = ['Все', ...new Set(
+        phonesCatalog
+          .filter(p => selectedBrand === 'Все' || p.brand === selectedBrand)
+          .map(p => p.series)
+      )];
+      seriesBox.innerHTML = seriesList.map(s => `
+        <button class="chip ${selectedSeries === s ? 'chip-lavender' : ''}" style="cursor:pointer; border:none;" onclick="selectedSeries='${s}'; renderPhoneFilters(); renderPhones();">${s}</button>
+      `).join('');
     }
 
     function renderPhones() {
@@ -1988,31 +2000,41 @@
       if (!grid) return;
 
       const filtered = phonesCatalog.filter(p =>
-        (activePhoneBrand === 'Все' || p.brand === activePhoneBrand) &&
-        (activePhoneSeries === 'Все' || p.series === activePhoneSeries)
+        (selectedBrand === 'Все' || p.brand === selectedBrand) &&
+        (selectedSeries === 'Все' || p.series === selectedSeries)
       );
 
-      grid.innerHTML = filtered.map(p => `
-        <article class="m3-card">
-          <div>
-            <img src="${p.image}" alt="${p.model}" style="width: 100%; height: 170px; object-fit: cover; border-radius: 20px; margin-bottom: 14px; border: 1px solid var(--outline-subtle);">
-            <div class="card-top">
-              <span class="chip chip-lavender">${p.brand} • ${p.series}</span>
-              <span class="font-mono" style="font-weight: 700; color: var(--mint);">${p.price}</span>
-            </div>
-            <h3>${p.model}</h3>
-            <p>${p.specs}</p>
-          </div>
-          <div class="card-footer">
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: none; width: 100%; display: flex; justify-content: space-between;">
-              <span>Официальный сайт</span><span>↗</span>
-            </a>
-          </div>
-        </article>
-      `).join('');
-    }
+      grid.innerHTML = filtered.map(p => {
+        const dotsHtml = (p.colorDots || [])
+          .map(c => `<span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:${c}; border:1px solid rgba(255,255,255,0.25); vertical-align:middle;"></span>`)
+          .join(' ');
 
-  
+        return `
+          <article class="m3-card">
+            <div>
+              <img src="${p.image}" alt="${p.model}" style="width: 100%; height: 175px; object-fit: cover; border-radius: 20px; margin-bottom: 14px;">
+              <div class="card-top">
+                <span class="chip chip-lavender">${p.brand} • ${p.series}</span>
+                <span class="font-mono" style="font-weight: 700; color: var(--mint);">${p.price}</span>
+              </div>
+              <h3 style="margin-bottom: 10px;">${p.model}</h3>
+
+              <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.45; color: var(--on-surface-muted); margin-bottom: 10px;">
+                <div><strong style="color: var(--on-surface);">💾 Память:</strong> ${p.memory}</div>
+                <div><strong style="color: var(--on-surface);">📷 Камеры:</strong> ${p.cameras}</div>
+                <div><strong style="color: var(--on-surface);">⚖️ Вес:</strong> ${p.weight}</div>
+                <div><strong style="color: var(--on-surface);">🎨 Цвета:</strong> <span style="margin: 0 4px;">${dotsHtml}</span> ${p.colors}</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: none; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                <span>Официальный сайт</span><span>↗</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
     /* =====================================================================
 8. ПРОСТЫЕ ГАЙДЫ И ЖИВОЙ ПОИСК
        ===================================================================== */
