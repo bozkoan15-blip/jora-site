@@ -1,0 +1,482 @@
+<!-- ... existing code ... -->
+    /* =====================================================================
+       MODAL DIALOG
+       ===================================================================== */
+<!-- ... existing code ... -->
+    /* =====================================================================
+       INTERACTIVE BURMESE CAT MASCOT
+       ===================================================================== */
+    .cat-mascot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 96px;
+      height: 108px;
+      z-index: 90;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: translate3d(120px, 120px, 0);
+      will-change: transform;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.38));
+      transition: opacity 0.3s ease;
+    }
+
+    .cat-mascot.hidden-cat {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cat-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-origin: center bottom;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-mascot.jumping .cat-inner {
+      animation: catJump 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes catJump {
+      0% { transform: translateY(0) scale(1, 1); }
+      30% { transform: translateY(-20px) scale(0.95, 1.08) rotate(-4deg); }
+      60% { transform: translateY(-8px) scale(1.04, 0.96) rotate(4deg); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .cat-mascot.purring .cat-inner {
+      animation: catPurr 0.18s ease-in-out infinite alternate;
+    }
+
+    @keyframes catPurr {
+      0% { transform: rotate(-3deg) scale(1.04); }
+      100% { transform: rotate(3deg) scale(1.06); }
+    }
+
+    .cat-mascot.tilting .cat-inner {
+      transform: rotate(-10deg) translateY(-4px);
+    }
+
+    .cat-tail {
+      transform-origin: 68px 78px;
+      animation: catTailWag 2.8s ease-in-out infinite;
+    }
+
+    @keyframes catTailWag {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    .cat-ear-left {
+      transform-origin: 30px 30px;
+      transition: transform 0.25s ease;
+    }
+    .cat-ear-right {
+      transform-origin: 66px 30px;
+      transition: transform 0.25s ease;
+    }
+
+    .cat-mascot.wiggle-ears .cat-ear-left {
+      animation: earWiggleL 0.4s ease;
+    }
+    .cat-mascot.wiggle-ears .cat-ear-right {
+      animation: earWiggleR 0.4s ease;
+    }
+
+    @keyframes earWiggleL {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-16deg); }
+      70% { transform: rotate(6deg); }
+    }
+    @keyframes earWiggleR {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(16deg); }
+      70% { transform: rotate(-6deg); }
+    }
+
+    .cat-blep {
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .cat-mascot.blepping .cat-blep,
+    .cat-mascot:hover .cat-blep {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cat-eyes-open {
+      transition: opacity 0.2s ease;
+    }
+    .cat-eyes-closed {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .cat-mascot.sleeping .cat-eyes-open {
+      opacity: 0;
+    }
+    .cat-mascot.sleeping .cat-eyes-closed {
+      opacity: 1;
+    }
+    .cat-mascot.sleeping .cat-tail {
+      animation-duration: 7s;
+    }
+
+    .cat-bubble {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px) scale(0.85);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-subtle);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cat-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .cat-zzz {
+      position: absolute;
+      top: -18px;
+      right: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--lavender);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cat-mascot.sleeping .cat-zzz {
+      animation: zzzFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translate(10px, -18px) scale(1.15); }
+    }
+
+    .cat-particle {
+      position: fixed;
+      z-index: 95;
+      font-size: 18px;
+      pointer-events: none;
+      animation: particleRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    @keyframes particleRise {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -60px) scale(1.25); }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== */
+<!-- ... existing code ... -->
+      <a href="#" class="brand ripple-target" onclick="switchTab('news'); return false;">
+        <div class="brand-morph"><span>J</span></div>
+        <div class="brand-text">
+          <span class="brand-name">JORa</span>
+        </div>
+      </a>
+
+      <!-- Вкладки с плавающим индикатором -->
+      <div class="nav-tabs" id="navTabs">
+        <div class="nav-indicator" id="navIndicator"></div>
+        <button class="nav-tab active ripple-target" data-tab="news" onclick="switchTab('news')">Новости</button>
+        <button class="nav-tab ripple-target" data-tab="projects" onclick="switchTab('projects')">Авторские проекты</button>
+      </div>
+
+      <!-- Кнопки действий (Кот и Тема) -->
+      <div class="nav-actions">
+        <button class="theme-btn ripple-target" id="catToggle" onclick="toggleCat()" title="Показать/скрыть кота" aria-label="Показать или скрыть кота-маскота">
+          <span id="catToggleIcon">🐾</span>
+        </button>
+        <button class="theme-btn ripple-target" id="themeToggle" onclick="toggleTheme()" title="Переключить тему" aria-label="Переключить светлую или тёмную тему">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+<!-- ... existing code ... -->
+          <div class="hero-actions">
+            <button class="btn-pill btn-primary ripple-target" onclick="switchTab('projects')">
+              Авторские проекты →
+            </button>
+          </div>
+        </div>
+<!-- ... existing code ... -->
+    </section>
+
+  </main>
+
+  <!-- ================= ИНТЕРАКТИВНЫЙ БУРМАНСКИЙ КОТ ================= -->
+  <div class="cat-mascot" id="catMascot" role="button" tabindex="0" aria-label="Интерактивный бурманский кот — нажми, чтобы погладить">
+    <div class="cat-bubble" id="catBubble">Мяу!</div>
+    <div class="cat-zzz">zZz</div>
+    <div class="cat-inner">
+      <svg viewBox="0 0 96 108" width="96" height="108" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="burmeseFur" cx="45%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#6e4427" />
+            <stop offset="55%" stop-color="#452716" />
+            <stop offset="100%" stop-color="#28140b" />
+          </radialGradient>
+          <radialGradient id="burmeseMuzzle" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#351b0e" />
+            <stop offset="100%" stop-color="#1c0d06" />
+          </radialGradient>
+          <linearGradient id="catEyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#d9f05c" />
+            <stop offset="100%" stop-color="#9cb828" />
+          </linearGradient>
+        </defs>
+
+        <!-- Машущий хвостик -->
+        <path class="cat-tail" d="M 67 78 C 82 74, 88 60, 82 48 C 79 42, 73 45, 76 52 C 79 59, 75 68, 64 72 Z" fill="#3a2012" stroke="#221007" stroke-width="1.5"/>
+
+        <!-- Тело -->
+        <ellipse cx="48" cy="78" rx="22" ry="18" fill="url(#burmeseFur)" stroke="#221007" stroke-width="1.5"/>
+        <!-- Лапки -->
+        <ellipse cx="38" cy="92" rx="7" ry="5" fill="#2b160c" />
+        <ellipse cx="58" cy="92" rx="7" ry="5" fill="#2b160c" />
+
+        <!-- Левое ухо -->
+        <g class="cat-ear-left">
+          <path d="M 24 38 L 19 10 L 42 26 Z" fill="#331b0e" stroke="#221007" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M 26 34 L 23 17 L 37 27 Z" fill="#7c4b3b" opacity="0.55"/>
+        </g>
+
+        <!-- Правое ухо -->
+        <g class="cat-ear-right">
+          <path d="M 72 38 L 77 10 L 54 26 Z" fill="#331b0e" stroke="#221007" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M 70 34 L 73 17 L 59 27 Z" fill="#7c4b3b" opacity="0.55"/>
+        </g>
+
+        <!-- Голова -->
+        <ellipse cx="48" cy="44" rx="28" ry="23" fill="url(#burmeseFur)" stroke="#221007" stroke-width="1.5"/>
+
+        <!-- Тёмная маска на мордочке (характерная для бурмы) -->
+        <ellipse cx="48" cy="50" rx="13" ry="9" fill="url(#burmeseMuzzle)" opacity="0.88"/>
+
+        <!-- Открытые ярко-жёлто-зелёные глаза -->
+        <g class="cat-eyes-open">
+          <ellipse cx="35" cy="41" rx="7.5" ry="6.2" fill="url(#catEyeGrad)" stroke="#1e0e06" stroke-width="1.4"/>
+          <ellipse cx="61" cy="41" rx="7.5" ry="6.2" fill="url(#catEyeGrad)" stroke="#1e0e06" stroke-width="1.4"/>
+          <!-- Зрачки (следуют за курсором) -->
+          <ellipse id="pupilLeft" cx="35" cy="41" rx="2.4" ry="4.6" fill="#0d0805"/>
+          <ellipse id="pupilRight" cx="61" cy="41" rx="2.4" ry="4.6" fill="#0d0805"/>
+          <!-- Блики -->
+          <circle cx="33" cy="38.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+          <circle cx="59" cy="38.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+        </g>
+
+        <!-- Закрытые глаза (сон) -->
+        <g class="cat-eyes-closed" stroke="#1e0e06" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <path d="M 28 42 Q 35 46 42 42"/>
+          <path d="M 54 42 Q 61 46 68 42"/>
+        </g>
+
+        <!-- Носик -->
+        <path d="M 45 48.5 Q 48 47 51 48.5 L 48 52 Z" fill="#180b05"/>
+
+        <!-- Ротик -->
+        <path d="M 48 52 L 48 54 M 48 54 Q 44.5 56.5 42 54.5 M 48 54 Q 51.5 56.5 54 54.5" stroke="#180b05" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+        <!-- Крошечный розовый язычок (blep) -->
+        <path class="cat-blep" d="M 45.5 54.8 C 45.5 58.6, 50.5 58.6, 50.5 54.8 Z" fill="#f28ca6" stroke="#c85c79" stroke-width="0.6"/>
+
+        <!-- Усики -->
+        <g stroke="#e8dfd5" stroke-width="1" stroke-linecap="round" opacity="0.72">
+          <line x1="25" y1="49" x2="8" y2="46"/>
+          <line x1="24" y1="52" x2="7" y2="53"/>
+          <line x1="26" y1="55" x2="10" y2="59"/>
+          <line x1="71" y1="49" x2="88" y2="46"/>
+          <line x1="72" y1="52" x2="89" y2="53"/>
+          <line x1="70" y1="55" x2="86" y2="59"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <footer>
+<!-- ... existing code ... -->
+    /* =====================================================================
+       6. ИНТЕРАКТИВНЫЙ БУРМАНСКИЙ КОТ-МАСКОТ
+       ===================================================================== */
+    (function initCatMascot() {
+      const cat = document.getElementById('catMascot');
+      const bubble = document.getElementById('catBubble');
+      const pupilL = document.getElementById('pupilLeft');
+      const pupilR = document.getElementById('pupilRight');
+      const toggleBtn = document.getElementById('catToggle');
+      const toggleIcon = document.getElementById('catToggleIcon');
+
+      if (!cat || !bubble || !pupilL || !pupilR) return;
+
+      let enabled = true;
+      let catX = window.innerWidth - 140;
+      let catY = window.innerHeight - 140;
+      let targetX = catX;
+      let targetY = catY;
+      let mouseX = catX;
+      let mouseY = catY;
+      let lastMove = performance.now();
+      let isSleeping = false;
+      let bubbleTimer = null;
+      let jumpTimer = null;
+      let blepTimer = null;
+      let purrTimer = null;
+      let tiltTimer = null;
+
+      function say(text, duration = 1800) {
+        if (!enabled) return;
+        bubble.textContent = text;
+        bubble.classList.add('show');
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), duration);
+      }
+
+      function spawnParticle(x, y, emoji) {
+        if (!enabled) return;
+        const p = document.createElement('span');
+        p.className = 'cat-particle';
+        p.textContent = emoji;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.setProperty('--dx', `${(Math.random() - 0.5) * 44}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 920);
+      }
+
+      function wakeUp() {
+        lastMove = performance.now();
+        if (isSleeping) {
+          isSleeping = false;
+          cat.classList.remove('sleeping');
+          say('О! Я проснулся!', 1400);
+        }
+      }
+
+      function updatePupils() {
+        const rect = cat.getBoundingClientRect();
+        const eyeCenterX = rect.left + rect.width / 2;
+        const eyeCenterY = rect.top + 41;
+        const dx = mouseX - eyeCenterX;
+        const dy = mouseY - eyeCenterY;
+        const dist = Math.hypot(dx, dy) || 1;
+        const maxMove = 2.6;
+        const ox = (dx / dist) * Math.min(maxMove, dist / 28);
+        const oy = (dy / dist) * Math.min(maxMove, dist / 28);
+
+        pupilL.setAttribute('cx', (35 + ox).toFixed(2));
+        pupilL.setAttribute('cy', (41 + oy).toFixed(2));
+        pupilR.setAttribute('cx', (61 + ox).toFixed(2));
+        pupilR.setAttribute('cy', (41 + oy).toFixed(2));
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        // Держим кота слегка сдвинутым от курсора, чтобы не мешать кликам
+        targetX = Math.min(window.innerWidth - 104, Math.max(8, mouseX + 26));
+        targetY = Math.min(window.innerHeight - 116, Math.max(8, mouseY + 26));
+        wakeUp();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!enabled) return;
+        wakeUp();
+
+        // Если кликнули прямо по коту — гладим его
+        if (e.target.closest('#catMascot')) {
+          cat.classList.add('purring', 'blepping');
+          say('Мррр...', 2000);
+          spawnParticle(catX + 48, catY + 18, '💖');
+          spawnParticle(catX + 24, catY + 26, '💕');
+          spawnParticle(catX + 70, catY + 22, '✨');
+          clearTimeout(purrTimer);
+          purrTimer = setTimeout(() => {
+            cat.classList.remove('purring', 'blepping');
+          }, 1600);
+          return;
+        }
+
+        // Реакция на клики по вкладкам, кнопкам или карточкам
+        const tab = e.target.closest('.nav-tab');
+        const card = e.target.closest('.m3-card, .project-card');
+        const btn = e.target.closest('button');
+
+        cat.classList.remove('jumping');
+        void cat.offsetWidth;
+        cat.classList.add('jumping', 'blepping', 'wiggle-ears');
+        clearTimeout(jumpTimer);
+        jumpTimer = setTimeout(() => cat.classList.remove('jumping', 'wiggle-ears'), 500);
+        clearTimeout(blepTimer);
+        blepTimer = setTimeout(() => cat.classList.remove('blepping'), 1400);
+
+        spawnParticle(e.clientX, e.clientY - 6, Math.random() > 0.5 ? '🐾' : '💖');
+
+        if (tab) {
+          cat.classList.add('tilting');
+          clearTimeout(tiltTimer);
+          tiltTimer = setTimeout(() => cat.classList.remove('tilting'), 700);
+          say(tab.dataset.tab === 'projects' ? 'Проекты!' : 'Интересно...', 1500);
+        } else if (card) {
+          const isOlli = card.textContent.includes('Олли');
+          say(isOlli ? 'Олли топ!' : 'Кайф!', 1600);
+        } else if (btn && btn.id !== 'catToggle') {
+          say('Мяу!', 1200);
+        }
+      });
+
+      function animateCat() {
+        const now = performance.now();
+        // Мягкое следование (lerp)
+        catX += (targetX - catX) * 0.085;
+        catY += (targetY - catY) * 0.085;
+        cat.style.transform = `translate3d(${catX.toFixed(1)}px, ${catY.toFixed(1)}px, 0)`;
+
+        if (!isSleeping && now - lastMove > 6000) {
+          isSleeping = true;
+          cat.classList.add('sleeping');
+        }
+
+        if (!isSleeping) {
+          updatePupils();
+        }
+
+        requestAnimationFrame(animateCat);
+      }
+
+      window.toggleCat = function () {
+        enabled = !enabled;
+        cat.classList.toggle('hidden-cat', !enabled);
+        if (toggleIcon) toggleIcon.textContent = enabled ? '🐾' : '💤';
+        if (toggleBtn) toggleBtn.title = enabled ? 'Скрыть кота' : 'Показать кота';
+        showToast(enabled ? 'Кот вернулся!' : 'Кот пошёл спать');
+      };
+
+      requestAnimationFrame(animateCat);
+    })();
+  </script>
+</body>
+</html>
