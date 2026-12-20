@@ -226,27 +226,6 @@
       font-size: 18px;
       letter-spacing: -0.03em;
     }
-    .brand-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--on-surface-muted);
-      margin-top: 2px;
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--mint);
-      box-shadow: 0 0 8px var(--mint);
-      animation: pulseDot 2.2s ease-in-out infinite;
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
 
     .nav-tabs {
       position: relative;
@@ -993,7 +972,6 @@
         <div class="brand-morph" aria-hidden="true"><span>J</span></div>
         <div class="brand-text">
           <span class="brand-name">JORa</span>
-          <span class="brand-status"><span class="status-dot"></span>Джарвис онлайн</span>
         </div>
       </a>
 
@@ -1272,7 +1250,7 @@
 
   <script>
     /* =====================================================================
-       0. БЕЗОПАСНОЕ ХРАНЕНИЕ API-КЛЮЧА (ТОЛЬКО В БРАУЗЕРЕ, НЕ В КОДЕ)
+0. БЕЗОПАСНОЕ ХРАНЕНИЕ API-КЛЮЧА (ТОЛЬКО В БРАУЗЕРЕ, НЕ В КОДЕ)
        ===================================================================== */
     function getGeminiApiKey() {
       return (localStorage.getItem('jora_gemini_api_key') || '').trim();
@@ -1380,7 +1358,7 @@
     };
 
     /* =====================================================================
-       1. ПЛАВНЫЙ SVG SHAPE MORPHING В HERO-БЛОКЕ
+1. ПЛАВНЫЙ SVG SHAPE MORPHING В HERO-БЛОКЕ
        ===================================================================== */
     (function initHeroMorph() {
       const pathEl = document.getElementById('heroMorphPath');
@@ -1457,7 +1435,7 @@
     })();
 
     /* =====================================================================
-       2. ПЛАВАЮЩИЙ ИНДИКАТОР ВКЛАДОК И ТЕМА
+2. ПЛАВАЮЩИЙ ИНДИКАТОР ВКЛАДОК И ТЕМА
        ===================================================================== */
     function updateIndicator(activeBtn) {
       const indicator = document.getElementById('navIndicator');
@@ -1516,7 +1494,7 @@
     window.addEventListener('load', () => updateIndicator(document.querySelector('.nav-tab.active')));
 
     /* =====================================================================
-       3. МОДАЛЬНОЕ ОКНО И ЧАТ РАЗРАБОТЧИКА
+3. МОДАЛЬНОЕ ОКНО И ЧАТ РАЗРАБОТЧИКА
        ===================================================================== */
     let currentModalKey = null;
     const projectChats = {};
@@ -1675,7 +1653,7 @@
     });
 
     /* =====================================================================
-       4. КОПИРОВАНИЕ И TOAST
+4. КОПИРОВАНИЕ И TOAST
        ===================================================================== */
     function copyCardsCode() {
       const el = document.getElementById('htmlSnippet');
@@ -1704,7 +1682,7 @@
     }
 
     /* =====================================================================
-       5. ИИ-ЛАБОРАТОРИЯ: ДОРАБОТКА ИДЕЙ ДЕВАЙСОВ
+5. ИИ-ЛАБОРАТОРИЯ: ДОРАБОТКА ИДЕЙ ДЕВАЙСОВ
        ===================================================================== */
     let communityCounter = 0;
 
