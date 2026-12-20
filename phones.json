@@ -1,6 +1,23 @@
 [
   {
     "brand": "Apple",
+    "series": "Новинка 2026",
+    "model": "Apple окончательно списала iPhone 6s Plus и iPhone XS Max со счетов — …",
+    "price": "Скоро в продаже",
+    "memory": "Уточняется по анонсу",
+    "cameras": "Подробности в статье",
+    "weight": "—",
+    "colors": "Зависит от региона",
+    "colorDots": [
+      "#202124",
+      "#e8eaed",
+      "#a8c7fa"
+    ],
+    "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Apple+New",
+    "url": "https://3dnews.ru/1152806/apple-okonchatelno-spisala-iphone-6s-plus-i-iphone-xs-max-so-schetov-smartfoni-obyavleni-ustarevshimi"
+  },
+  {
+    "brand": "Apple",
     "series": "iPhone 17",
     "model": "iPhone 17 Pro",
     "price": "$1099",
@@ -8,7 +25,12 @@
     "cameras": "48 МП осн. + 48 МП ультраширик + 48 МП 5x телевик • 24 МП фронт.",
     "weight": "204 г",
     "colors": "Titanium Black, Natural, White, Desert",
-    "colorDots": ["#1e1e1e", "#a9a59d", "#f2f2ee", "#c5a88d"],
+    "colorDots": [
+      "#1e1e1e",
+      "#a9a59d",
+      "#f2f2ee",
+      "#c5a88d"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/ffcc80?text=iPhone+17+Pro",
     "url": "https://www.apple.com/iphone/"
   },
@@ -21,7 +43,12 @@
     "cameras": "200 МП осн. + 50 МП ультраширик + 50 МП 5x + 12 МП 3x • 12 МП фронт.",
     "weight": "214 г",
     "colors": "Titanium Black, Gray, Silverblue, Jade",
-    "colorDots": ["#1f2023", "#7f8285", "#9ab0c7", "#8fa89b"],
+    "colorDots": [
+      "#1f2023",
+      "#7f8285",
+      "#9ab0c7",
+      "#8fa89b"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/d0bcff?text=Galaxy+S26+Ultra",
     "url": "https://www.samsung.com/us/smartphones/"
   },
@@ -34,7 +61,11 @@
     "cameras": "50 МП 1\" Leica + 50 МП ультраширик + 200 МП перископ • 32 МП фронт.",
     "weight": "222 г",
     "colors": "Black, White, Classic Silver",
-    "colorDots": ["#1c1c1e", "#f5f5f5", "#b0b3b8"],
+    "colorDots": [
+      "#1c1c1e",
+      "#f5f5f5",
+      "#b0b3b8"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/ffcc80?text=Xiaomi+16+Ultra",
     "url": "https://www.mi.com/global/"
   },
@@ -47,7 +78,10 @@
     "cameras": "50 МП осн. + 50 МП ультраширик + 50 МП 3x + 50 МП 6x • 32 МП фронт.",
     "weight": "215 г",
     "colors": "Space Black, Pearl White",
-    "colorDots": ["#1e1e1e", "#f0f0f0"],
+    "colorDots": [
+      "#1e1e1e",
+      "#f0f0f0"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/a5d6a7?text=Oppo+Find+X8+Pro",
     "url": "https://www.oppo.com/"
   },
@@ -60,7 +94,11 @@
     "cameras": "50 МП ZEISS + 50 МП ультраширик + 200 МП перископ • 32 МП фронт.",
     "weight": "223 г",
     "colors": "Cosmos Black, Titanium Gray, Blue",
-    "colorDots": ["#1c1c1e", "#8d9299", "#5c7a99"],
+    "colorDots": [
+      "#1c1c1e",
+      "#8d9299",
+      "#5c7a99"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Vivo+X200+Pro",
     "url": "https://www.vivo.com/"
   },
@@ -73,7 +111,12 @@
     "cameras": "50 МП осн. + 48 МП ультраширик + 48 МП 5x телевик • 42 МП фронт.",
     "weight": "199 г",
     "colors": "Obsidian, Porcelain, Hazel, Indigo",
-    "colorDots": ["#202124", "#f1eee8", "#9ea39a", "#5c6bc0"],
+    "colorDots": [
+      "#202124",
+      "#f1eee8",
+      "#9ea39a",
+      "#5c6bc0"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/a5d6a7?text=Pixel+10+Pro",
     "url": "https://store.google.com/category/phones"
   },
@@ -86,7 +129,11 @@
     "cameras": "48 МП Exmor T + 12 МП ультраширик + 12 МП зум 85–170 мм • 12 МП фронт.",
     "weight": "192 г",
     "colors": "Black, Platinum Silver, Khaki Green",
-    "colorDots": ["#1b1b1b", "#c0c0c0", "#5b6352"],
+    "colorDots": [
+      "#1b1b1b",
+      "#c0c0c0",
+      "#5b6352"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/d0bcff?text=Sony+Xperia+1+VI",
     "url": "https://www.sony.com/"
   },
@@ -99,7 +146,10 @@
     "cameras": "50 МП осн. + 32 МП ультраширик + 50 МП телевик • 32 МП фронт.",
     "weight": "212 г",
     "colors": "Black, Yellow",
-    "colorDots": ["#1c1c1e", "#f4c430"],
+    "colorDots": [
+      "#1c1c1e",
+      "#f4c430"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/ffcc80?text=Poco+F7+Ultra",
     "url": "https://www.po.co/"
   },
@@ -112,7 +162,11 @@
     "cameras": "200 МП осн. + 8 МП ультраширик + 2 МП макро • 20 МП фронт.",
     "weight": "205 г",
     "colors": "Midnight Black, Frost Blue, Lavender Purple",
-    "colorDots": ["#1f2023", "#89b4fa", "#b4a7d6"],
+    "colorDots": [
+      "#1f2023",
+      "#89b4fa",
+      "#b4a7d6"
+    ],
     "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Redmi+Note+14+Pro+",
     "url": "https://www.mi.com/global/"
   }

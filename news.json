@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 11:35 UTC",
+  "updatedAt": "2026-12-20 14:35 UTC",
   "items": [
     {
       "id": "news1",
@@ -42,23 +42,23 @@
     },
     {
       "id": "news4",
-      "category": "games",
-      "title": "Персональные данные и ВКонтакте: Хотите потерять?",
-      "summary": "Помните 2022 год? Паника, баны российских аккаунтов на ряде серверов… Срочное архивирование всего, что можно и переезд на российские сервисы… Ну-ну... И дёрнул меня чёрт мигрировать...",
-      "link": "https://habr.com/ru/articles/1122606/?utm_source=habrahabr&utm_medium=rss&utm_campaign=1122606",
+      "category": "ai",
+      "title": "Веб-фреймворк и AI-харнесс на C++26",
+      "summary": "Недавно на Хабре активно обсуждали две статьи о состоянии современного C++: перевод эссе Винни Фалько «C++ нужно наверстать упущенное — и быстро» и разбор от Kelbon «С чем вы столкнётесь, если решите ...",
+      "link": "https://habr.com/ru/articles/1122666/?utm_source=habrahabr&utm_medium=rss&utm_campaign=1122666",
       "source": "Habr",
-      "chip": "Геймдев",
-      "chipClass": "chip-lavender",
-      "emoji": "🎮",
-      "bg": "var(--lavender-container)",
-      "color": "var(--lavender)"
+      "chip": "ИИ",
+      "chipClass": "chip-blue",
+      "emoji": "🤖",
+      "bg": "var(--blue-container)",
+      "color": "var(--blue)"
     },
     {
       "id": "news5",
       "category": "tech",
-      "title": "Не ешьте розовый снег",
-      "summary": "В прошлом году мы впервые взяли с собой в горный поход свою дочь, и, преодолевая снежник на одном из перевалов, она заметила, что наши следы постепенно становятся розово-красными, а вокруг распростран...",
-      "link": "https://habr.com/ru/articles/1122542/?utm_source=habrahabr&utm_medium=rss&utm_campaign=1122542",
+      "title": "Proxmox теперь запускает приложения из Docker-образов без виртуалки. Лучшее изменение за последние годы?",
+      "summary": "С ноября 2025 года в Proxmox VE можно взять образ из реестра и создать из него LXC. Для одного приложения это повод обойтись без виртуальной машины с Docker. А что останется от сервиса, который вы зап...",
+      "link": "https://habr.com/ru/articles/1122664/?utm_source=habrahabr&utm_medium=rss&utm_campaign=1122664",
       "source": "Habr",
       "chip": "Технологии",
       "chipClass": "chip-mint",
@@ -69,9 +69,9 @@
     {
       "id": "news6",
       "category": "ai",
-      "title": "Один бинарник, два ответа. Изобретаем бинарный формат",
-      "summary": "Одна и та же последовательность байтов может оказаться числом, текстом или машинным кодом. Все зависит от того, по каким правилам ее читать. При исследовании незнакомого бинарного файла эти правила да...",
-      "link": "https://habr.com/ru/articles/1122604/?utm_source=habrahabr&utm_medium=rss&utm_campaign=1122604",
+      "title": "Claude Code и Claude Desktop на своих моделях: что приходится переводить между API Anthropic, OpenAI и Gemini",
+      "summary": "Claude Code и Claude Desktop умеют работать через шлюз (gateway): в&nbsp;настройках можно указать свой адрес API, и клиент будет отправлять запросы туда, а&nbsp;не&nbsp;в&nbsp;Anthropic. Я написал так...",
+      "link": "https://habr.com/ru/articles/1122660/?utm_source=habrahabr&utm_medium=rss&utm_campaign=1122660",
       "source": "Habr",
       "chip": "ИИ",
       "chipClass": "chip-blue",
