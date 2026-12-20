@@ -21,13 +21,15 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch fresh news
-        run: python update_news.py
+      - name: Fetch fresh news and phones
+        run: |
+          python update_news.py
+          python update_phones.py
 
-      - name: Commit and push news.json
+      - name: Commit and push news.json and phones.json
         run: |
           git config user.name "jora-bot"
           git config user.email "jora-bot@users.noreply.github.com"
-          git add news.json
-          git diff --staged --quiet || git commit -m "chore: auto update news"
+          git add news.json phones.json
+          git diff --staged --quiet || git commit -m "chore: auto update news and phones"
           git push
