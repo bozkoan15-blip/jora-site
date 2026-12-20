@@ -1,0 +1,33 @@
+name: Auto Update JORa News
+
+on:
+  schedule:
+    # Каждый день в 14:00 UTC (19:00 по твоему времени UTC+5)
+    - cron: '0 14 * * *'
+  workflow_dispatch: # Позволяет запускать вручную одной кнопкой
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch fresh news
+        run: python update_news.py
+
+      - name: Commit and push news.json
+        run: |
+          git config user.name "jora-bot"
+          git config user.email "jora-bot@users.noreply.github.com"
+          git add news.json
+          git diff --staged --quiet || git commit -m "chore: auto update news"
+          git push
