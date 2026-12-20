@@ -2191,8 +2191,9 @@ let selectedBrand = 'Все';
       }).join('');
     }
 
-    window.addEventListener('load', () => {
+ window.addEventListener('DOMContentLoaded', () => {
       loadAutoNews();
+      loadAutoPhones();
       renderPhoneFilters();
       renderPhones();
       renderGuides();
