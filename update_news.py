@@ -5,16 +5,16 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 FEEDS = [
-    {"name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "type": "atom"},
-    {"name": "TechCrunch", "url": "https://techcrunch.com/feed/", "type": "rss"},
-    {"name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/technology-lab", "type": "rss"},
+    {"name": "3DNews", "url": "https://3dnews.ru/news/rss/", "type": "rss"},
+    {"name": "Habr", "url": "https://habr.com/ru/rss/news/?fl=ru", "type": "rss"},
+    {"name": "Rozetked", "url": "https://rozetked.me/rss", "type": "rss"},
 ]
 OUTPUT_FILE = "news.json"
 
 CATEGORY_RULES = [
-    (["ai", "openai", "anthropic", "gemini", "llm", "nvidia", "gpt", "claude", "model"], "ai", "ИИ", "chip-blue", "🤖", "var(--blue-container)", "var(--blue)"),
-    (["game", "xbox", "playstation", "nintendo", "steam", "gta", "rpg", "gaming"], "games", "Геймдев", "chip-lavender", "🎮", "var(--lavender-container)", "var(--lavender)"),
-    (["chip", "cpu", "gpu", "intel", "amd", "apple", "silicon", "robot", "hardware", "phone", "pixel", "iphone"], "hardware", "Железо", "chip-peach", "⚙️", "var(--peach-container)", "var(--peach)"),
+    (["ai", "ии", "нейросет", "openai", "anthropic", "gemini", "llm", "nvidia", "gpt", "claude", "model"], "ai", "ИИ", "chip-blue", "🤖", "var(--blue-container)", "var(--blue)"),
+    (["game", "игр", "xbox", "playstation", "nintendo", "steam", "gta", "rpg", "gaming", "warcraft", "halo"], "games", "Геймдев", "chip-lavender", "🎮", "var(--lavender-container)", "var(--lavender)"),
+    (["chip", "чип", "процессор", "видеокарт", "cpu", "gpu", "intel", "amd", "apple", "silicon", "robot", "робот", "hardware", "желез", "phone", "смартфон", "планшет", "pixel", "iphone", "xiaomi"], "hardware", "Железо", "chip-peach", "🖥️", "var(--peach-container)", "var(--peach)"),
 ]
 
 DEFAULT_CAT = ("tech", "Технологии", "chip-mint", "⚡", "var(--mint-container)", "var(--mint)")
