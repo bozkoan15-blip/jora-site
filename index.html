@@ -1077,163 +1077,25 @@
 
     <!-- ================= ВКЛАДКА 2: АВТОРСКИЕ ПРОЕКТЫ ================= -->
    
+ <!-- ================= ВКЛАДКА 3: ГАЙДЫ ================= -->
+    <section class="tab-panel" id="panel-report">
+      <div class="section-head">
+        <h2>Простые гайды</h2>
+        <p>Пошаговые инструкции простым языком — найди ответ за секунду</p>
+      </div>
 
-    <!-- ================= ВКЛАДКА 3: Гайды ================= -->
-  /* =====================================================================
-8. ПРОСТЫЕ ГАЙДЫ И ЖИВОЙ ПОИСК
-       ===================================================================== */
-    const guidesData = [
-      {
-        id: 'guide_photos_to_pc',
-        emoji: '📸',
-        chip: 'Фото и файлы',
-        chipClass: 'chip-blue',
-        title: 'Как перекинуть фото с телефона на компьютер',
-        short: 'Самый простой способ по кабелю USB и без проводов — для Android и iPhone.',
-        steps: `
-          <div class="modal-box">
-            <h4>Способ 1: По кабелю (самый быстрый)</h4>
-            <p>1. Подключи телефон к компьютеру родным кабелем.<br>
-               2. На телефоне появится уведомление — выбери <strong>«Передача файлов»</strong> (Android) или нажми <strong>«Доверять»</strong> (iPhone).<br>
-               3. На компьютере открой <strong>«Этот компьютер»</strong> → найди свой телефон → папка <strong>DCIM</strong> → <strong>Camera</strong>.<br>
-               4. Выдели нужные фото и скопируй их в любую папку на ПК.</p>
-          </div>
-          <div class="modal-box">
-            <h4>Способ 2: Без проводов</h4>
-            <p>Если фото немного — просто отправь их себе в <strong>«Избранное» в Telegram</strong> (или через Google Диск / облако) и скачай на компьютере.</p>
-          </div>
-        `
-      },
-      {
-        id: 'guide_music_to_phone',
-        emoji: '🎵',
-        chip: 'Музыка',
-        chipClass: 'chip-lavender',
-        title: 'Как перекинуть музыку с компьютера на телефон',
-        short: 'Пошагово: куда копировать MP3-файлы, чтобы плеер их сразу увидел.',
-        steps: `
-          <div class="modal-box">
-            <h4>Для Android</h4>
-            <p>1. Подключи телефон по кабелю и выбери режим <strong>«Передача файлов»</strong>.<br>
-               2. Открой память телефона → найди папку <strong>Music</strong>.<br>
-               3. Перетащи туда свои MP3-файлы с компьютера.<br>
-               4. Открой любой музыкальный плеер — треки появятся автоматически.</p>
-          </div>
-          <div class="modal-box">
-            <h4>Для iPhone</h4>
-            <p>Проще всего загрузить треки в облако (Яндекс Диск / Google Диск / Telegram «Избранное») или использовать приложение <strong>Apple Devices / iTunes</strong> на ПК.</p>
-          </div>
-        `
-      },
-      {
-        id: 'guide_setup_phone',
-        emoji: '📱',
-        chip: 'Настройка',
-        chipClass: 'chip-mint',
-        title: 'Как настроить новый телефон с нуля',
-        short: 'Чек-лист на 5 минут: что включить сразу, а что лучше отключить.',
-        steps: `
-          <div class="modal-box">
-            <h4>Обязательный минимум</h4>
-            <p>1. Подключись к Wi-Fi и войди в свой аккаунт <strong>Google</strong> или <strong>Apple ID</strong>.<br>
-               2. Настрой блокировку экрана (PIN-код + отпечаток пальца или лицо).<br>
-               3. Обнови систему: <strong>Настройки → Обновление ПО</strong>.<br>
-               4. Установи нужные мессенджеры и банки только из официального магазина (Google Play / App Store).</p>
-          </div>
-        `
-      },
-      {
-        id: 'guide_free_space',
-        emoji: '🧹',
-        chip: 'Память',
-        chipClass: 'chip-peach',
-        title: 'Как освободить память на телефоне',
-        short: 'Где прячутся десятки гигабайт мусора и как удалить их безопасно.',
-        steps: `
-          <div class="modal-box">
-            <h4>Что съедает память больше всего</h4>
-            <p>1. <strong>Кэш Telegram и WhatsApp:</strong> Настройки → Данные и память → Очистить кэш (ваши чаты и фото не пропадут!).<br>
-               2. <strong>Корзина в Галерее:</strong> удалённые фото лежат там ещё 30 дней — очисти её вручную.<br>
-               3. <strong>Старые видео и загрузки:</strong> зайди в папку <strong>Downloads</strong> и удали ненужные файлы.</p>
-          </div>
-        `
-      },
-      {
-        id: 'guide_backup_contacts',
-        emoji: '👥',
-        chip: 'Перенос данных',
-        chipClass: 'chip-blue',
-        title: 'Как не потерять контакты и чаты',
-        short: 'Как сохранить номера и переписки перед сменой смартфона.',
-        steps: `
-          <div class="modal-box">
-            <h4>Контакты и переписки</h4>
-            <p>1. В настройках аккаунта Google (или iCloud) включи синхронизацию <strong>«Контакты»</strong> — тогда на новом телефоне все номера подтянутся сами.<br>
-               2. В <strong>WhatsApp</strong> зайди в Настройки → Чаты → <strong>Резервная копия чатов</strong> и нажми «Сохранить».<br>
-               3. В <strong>Telegram</strong> ничего делать не нужно — все переписки уже хранятся в облаке.</p>
-          </div>
-        `
-      },
-      {
-        id: 'guide_bluetooth',
-        emoji: '🎧',
-        chip: 'Аксессуары',
-        chipClass: 'chip-lavender',
-        title: 'Как подключить наушники или колонку',
-        short: 'Если телефон не видит устройство по Bluetooth — вот решение.',
-        steps: `
-          <div class="modal-box">
-            <h4>Простая инструкция</h4>
-            <p>1. Заряди наушники или колонку и включи их.<br>
-               2. Зажми кнопку питания на <strong>5 секунд</strong>, пока индикатор не начнёт быстро мигать (это режим сопряжения).<br>
-               3. На телефоне зайди в <strong>Настройки → Bluetooth</strong>, включи его и нажми на название устройства в списке.</p>
-          </div>
-        `
-      }
-    ];
+      <div style="margin-bottom: 18px;">
+        <input
+          type="text"
+          id="guideSearchInput"
+          class="m3-input"
+          placeholder="🔍 Поиск по гайдам: например, фото, музыка, память, Bluetooth..."
+          oninput="renderGuides()"
+        >
+      </div>
 
-    function renderGuides() {
-      const grid = document.getElementById('guidesGrid');
-      const input = document.getElementById('guideSearchInput');
-      if (!grid) return;
-
-      const q = (input ? input.value : '').trim().toLowerCase();
-      const filtered = guidesData.filter(g =>
-        !q ||
-        g.title.toLowerCase().includes(q) ||
-        g.short.toLowerCase().includes(q) ||
-        g.chip.toLowerCase().includes(q) ||
-        g.steps.toLowerCase().includes(q)
-      );
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color: var(--on-surface-muted); grid-column: 1 / -1;">По запросу «${q}» гайд пока не найден. Попробуй другое слово (например: фото, музыка, память).</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(g => {
-        modalData[g.id] = {
-          chip: `Гайд • ${g.chip}`,
-          chipClass: g.chipClass,
-          title: g.title,
-          html: g.steps
-        };
-        return `
-          <article class="m3-card ripple-target" onclick="openModal('${g.id}')">
-            <div>
-              <div class="news-shape" style="background: var(--blue-container); color: var(--blue);">${g.emoji}</div>
-              <div class="card-top">
-                <span class="chip ${g.chipClass}">${g.chip}</span>
-                <span class="source-tag">Инструкция</span>
-              </div>
-              <h3>${g.title}</h3>
-              <p>${g.short}</p>
-            </div>
-            <div class="card-footer"><span>Открыть гайд</span><span>→</span></div>
-          </article>
-        `;
-      }).join('');
-    }  
+      <div class="news-grid" id="guidesGrid"></div>
+    </section> 
   </main>
 
   <!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
@@ -2139,10 +2001,168 @@
       `).join('');
     }
 
+  
+    /* =====================================================================
+8. ПРОСТЫЕ ГАЙДЫ И ЖИВОЙ ПОИСК
+       ===================================================================== */
+    const guidesData = [
+      {
+        id: 'guide_photos_to_pc',
+        emoji: '📸',
+        chip: 'Фото и файлы',
+        chipClass: 'chip-blue',
+        title: 'Как перекинуть фото с телефона на компьютер',
+        short: 'Самый простой способ по кабелю USB и без проводов — для Android и iPhone.',
+        steps: `
+          <div class="modal-box">
+            <h4>Способ 1: По кабелю (самый быстрый)</h4>
+            <p>1. Подключи телефон к компьютеру родным кабелем.<br>
+               2. На телефоне появится уведомление — выбери <strong>«Передача файлов»</strong> (Android) или нажми <strong>«Доверять»</strong> (iPhone).<br>
+               3. На компьютере открой <strong>«Этот компьютер»</strong> → найди свой телефон → папка <strong>DCIM</strong> → <strong>Camera</strong>.<br>
+               4. Выдели нужные фото и скопируй их в любую папку на ПК.</p>
+          </div>
+          <div class="modal-box">
+            <h4>Способ 2: Без проводов</h4>
+            <p>Если фото немного — просто отправь их себе в <strong>«Избранное» в Telegram</strong> (или через Google Диск / облако) и скачай на компьютере.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_music_to_phone',
+        emoji: '🎵',
+        chip: 'Музыка',
+        chipClass: 'chip-lavender',
+        title: 'Как перекинуть музыку с компьютера на телефон',
+        short: 'Пошагово: куда копировать MP3-файлы, чтобы плеер их сразу увидел.',
+        steps: `
+          <div class="modal-box">
+            <h4>Для Android</h4>
+            <p>1. Подключи телефон по кабелю и выбери режим <strong>«Передача файлов»</strong>.<br>
+               2. Открой память телефона → найди папку <strong>Music</strong>.<br>
+               3. Перетащи туда свои MP3-файлы с компьютера.<br>
+               4. Открой любой музыкальный плеер — треки появятся автоматически.</p>
+          </div>
+          <div class="modal-box">
+            <h4>Для iPhone</h4>
+            <p>Проще всего загрузить треки в облако (Яндекс Диск / Google Диск / Telegram «Избранное») или использовать приложение <strong>Apple Devices / iTunes</strong> на ПК.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_setup_phone',
+        emoji: '📱',
+        chip: 'Настройка',
+        chipClass: 'chip-mint',
+        title: 'Как настроить новый телефон с нуля',
+        short: 'Чек-лист на 5 минут: что включить сразу, а что лучше отключить.',
+        steps: `
+          <div class="modal-box">
+            <h4>Обязательный минимум</h4>
+            <p>1. Подключись к Wi-Fi и войди в свой аккаунт <strong>Google</strong> или <strong>Apple ID</strong>.<br>
+               2. Настрой блокировку экрана (PIN-код + отпечаток пальца или лицо).<br>
+               3. Обнови систему: <strong>Настройки → Обновление ПО</strong>.<br>
+               4. Установи нужные мессенджеры и банки только из официального магазина (Google Play / App Store).</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_free_space',
+        emoji: '🧹',
+        chip: 'Память',
+        chipClass: 'chip-peach',
+        title: 'Как освободить память на телефоне',
+        short: 'Где прячутся десятки гигабайт мусора и как удалить их безопасно.',
+        steps: `
+          <div class="modal-box">
+            <h4>Что съедает память больше всего</h4>
+            <p>1. <strong>Кэш Telegram и WhatsApp:</strong> Настройки → Данные и память → Очистить кэш (ваши чаты и фото не пропадут!).<br>
+               2. <strong>Корзина в Галерее:</strong> удалённые фото лежат там ещё 30 дней — очисти её вручную.<br>
+               3. <strong>Старые видео и загрузки:</strong> зайди в папку <strong>Downloads</strong> и удали ненужные файлы.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_backup_contacts',
+        emoji: '👥',
+        chip: 'Перенос данных',
+        chipClass: 'chip-blue',
+        title: 'Как не потерять контакты и чаты',
+        short: 'Как сохранить номера и переписки перед сменой смартфона.',
+        steps: `
+          <div class="modal-box">
+            <h4>Контакты и переписки</h4>
+            <p>1. В настройках аккаунта Google (или iCloud) включи синхронизацию <strong>«Контакты»</strong> — тогда на новом телефоне все номера подтянутся сами.<br>
+               2. В <strong>WhatsApp</strong> зайди в Настройки → Чаты → <strong>Резервная копия чатов</strong> и нажми «Сохранить».<br>
+               3. В <strong>Telegram</strong> ничего делать не нужно — все переписки уже хранятся в облаке.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_bluetooth',
+        emoji: '🎧',
+        chip: 'Аксессуары',
+        chipClass: 'chip-lavender',
+        title: 'Как подключить наушники или колонку',
+        short: 'Если телефон не видит устройство по Bluetooth — вот решение.',
+        steps: `
+          <div class="modal-box">
+            <h4>Простая инструкция</h4>
+            <p>1. Заряди наушники или колонку и включи их.<br>
+               2. Зажми кнопку питания на <strong>5 секунд</strong>, пока индикатор не начнёт быстро мигать (это режим сопряжения).<br>
+               3. На телефоне зайди в <strong>Настройки → Bluetooth</strong>, включи его и нажми на название устройства в списке.</p>
+          </div>
+        `
+      }
+    ];
+
+    function renderGuides() {
+      const grid = document.getElementById('guidesGrid');
+      const input = document.getElementById('guideSearchInput');
+      if (!grid) return;
+
+      const q = (input ? input.value : '').trim().toLowerCase();
+      const filtered = guidesData.filter(g =>
+        !q ||
+        g.title.toLowerCase().includes(q) ||
+        g.short.toLowerCase().includes(q) ||
+        g.chip.toLowerCase().includes(q) ||
+        g.steps.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--on-surface-muted); grid-column: 1 / -1;">По запросу «${q}» гайд пока не найден. Попробуй другое слово (например: фото, музыка, память).</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(g => {
+        modalData[g.id] = {
+          chip: `Гайд • ${g.chip}`,
+          chipClass: g.chipClass,
+          title: g.title,
+          html: g.steps
+        };
+        return `
+          <article class="m3-card ripple-target" onclick="openModal('${g.id}')">
+            <div>
+              <div class="news-shape" style="background: var(--blue-container); color: var(--blue);">${g.emoji}</div>
+              <div class="card-top">
+                <span class="chip ${g.chipClass}">${g.chip}</span>
+                <span class="source-tag">Инструкция</span>
+              </div>
+              <h3>${g.title}</h3>
+              <p>${g.short}</p>
+            </div>
+            <div class="card-footer"><span>Открыть гайд</span><span>→</span></div>
+          </article>
+        `;
+      }).join('');
+    }
+
     window.addEventListener('load', () => {
       loadAutoNews();
       renderPhoneFilters();
       renderPhones();
+      renderGuides();
     });
   </script>
 </body>
