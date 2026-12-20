@@ -978,8 +978,7 @@
       <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="Разделы сайта">
         <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
         <button class="nav-tab active ripple-target" data-tab="news" onclick="switchTab('news')">Новости</button>
-        <button class="nav-tab ripple-target" data-tab="projects" onclick="switchTab('projects')">Авторские проекты</button>
-        <button class="nav-tab ripple-target" data-tab="report" onclick="switchTab('report')">Свежий отчёт</button>
+        <button class="nav-tab ripple-target" data-tab="report" onclick="switchTab('report')">Гайды</button>
         <button class="nav-tab ripple-target" data-tab="phones" onclick="switchTab('phones')">Смартфоны</button> 
       </nav>
   
@@ -1004,7 +1003,7 @@
             Твой личный техно-портал JORa. Новости собираются автоматически, проекты получают инженерные расчёты, а любую новую идею девайса ИИ допилит прямо здесь.
           </p>
           <div class="hero-actions">
-            <button class="btn-pill btn-primary ripple-target" onclick="switchTab('projects')">Открыть проекты →</button>
+            <button class="btn-pill btn-primary ripple-target" onclick="switchTab('phones')">Выбрать смартфон →</button>
             <button class="btn-pill btn-tonal ripple-target" onclick="switchTab('report')">Читать daily_report.md</button>
           </div>
         </div>
@@ -1077,131 +1076,164 @@
     </section>
 
     <!-- ================= ВКЛАДКА 2: АВТОРСКИЕ ПРОЕКТЫ ================= -->
-    <section class="tab-panel" id="panel-projects">
-      <div class="section-head">
-        <h2>Авторские проекты</h2>
-        <p>Нажми на карточку, чтобы открыть паспорт и чат разработчика с ИИ</p>
-      </div>
+   
 
-      <div class="projects-grid" id="projectsGrid">
-        <!-- Проект 1: Олли -->
-        <article class="project-card ripple-target" onclick="openModal('olli')">
-          <div>
-            <div class="project-header">
-              <div class="project-avatar avatar-olli" aria-hidden="true">🦾</div>
-              <div class="project-title-wrap">
-                <span class="chip chip-peach" style="margin-bottom: 6px;">Робототехника &bull; 5 осей</span>
-                <h3>Олли</h3>
-                <div class="project-subtitle">MG996R &bull; MG90S &bull; 608ZZ &bull; 16×16 &bull; PLA+</div>
+    <!-- ================= ВКЛАДКА 3: Гайды ================= -->
+  /* =====================================================================
+8. ПРОСТЫЕ ГАЙДЫ И ЖИВОЙ ПОИСК
+       ===================================================================== */
+    const guidesData = [
+      {
+        id: 'guide_photos_to_pc',
+        emoji: '📸',
+        chip: 'Фото и файлы',
+        chipClass: 'chip-blue',
+        title: 'Как перекинуть фото с телефона на компьютер',
+        short: 'Самый простой способ по кабелю USB и без проводов — для Android и iPhone.',
+        steps: `
+          <div class="modal-box">
+            <h4>Способ 1: По кабелю (самый быстрый)</h4>
+            <p>1. Подключи телефон к компьютеру родным кабелем.<br>
+               2. На телефоне появится уведомление — выбери <strong>«Передача файлов»</strong> (Android) или нажми <strong>«Доверять»</strong> (iPhone).<br>
+               3. На компьютере открой <strong>«Этот компьютер»</strong> → найди свой телефон → папка <strong>DCIM</strong> → <strong>Camera</strong>.<br>
+               4. Выдели нужные фото и скопируй их в любую папку на ПК.</p>
+          </div>
+          <div class="modal-box">
+            <h4>Способ 2: Без проводов</h4>
+            <p>Если фото немного — просто отправь их себе в <strong>«Избранное» в Telegram</strong> (или через Google Диск / облако) и скачай на компьютере.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_music_to_phone',
+        emoji: '🎵',
+        chip: 'Музыка',
+        chipClass: 'chip-lavender',
+        title: 'Как перекинуть музыку с компьютера на телефон',
+        short: 'Пошагово: куда копировать MP3-файлы, чтобы плеер их сразу увидел.',
+        steps: `
+          <div class="modal-box">
+            <h4>Для Android</h4>
+            <p>1. Подключи телефон по кабелю и выбери режим <strong>«Передача файлов»</strong>.<br>
+               2. Открой память телефона → найди папку <strong>Music</strong>.<br>
+               3. Перетащи туда свои MP3-файлы с компьютера.<br>
+               4. Открой любой музыкальный плеер — треки появятся автоматически.</p>
+          </div>
+          <div class="modal-box">
+            <h4>Для iPhone</h4>
+            <p>Проще всего загрузить треки в облако (Яндекс Диск / Google Диск / Telegram «Избранное») или использовать приложение <strong>Apple Devices / iTunes</strong> на ПК.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_setup_phone',
+        emoji: '📱',
+        chip: 'Настройка',
+        chipClass: 'chip-mint',
+        title: 'Как настроить новый телефон с нуля',
+        short: 'Чек-лист на 5 минут: что включить сразу, а что лучше отключить.',
+        steps: `
+          <div class="modal-box">
+            <h4>Обязательный минимум</h4>
+            <p>1. Подключись к Wi-Fi и войди в свой аккаунт <strong>Google</strong> или <strong>Apple ID</strong>.<br>
+               2. Настрой блокировку экрана (PIN-код + отпечаток пальца или лицо).<br>
+               3. Обнови систему: <strong>Настройки → Обновление ПО</strong>.<br>
+               4. Установи нужные мессенджеры и банки только из официального магазина (Google Play / App Store).</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_free_space',
+        emoji: '🧹',
+        chip: 'Память',
+        chipClass: 'chip-peach',
+        title: 'Как освободить память на телефоне',
+        short: 'Где прячутся десятки гигабайт мусора и как удалить их безопасно.',
+        steps: `
+          <div class="modal-box">
+            <h4>Что съедает память больше всего</h4>
+            <p>1. <strong>Кэш Telegram и WhatsApp:</strong> Настройки → Данные и память → Очистить кэш (ваши чаты и фото не пропадут!).<br>
+               2. <strong>Корзина в Галерее:</strong> удалённые фото лежат там ещё 30 дней — очисти её вручную.<br>
+               3. <strong>Старые видео и загрузки:</strong> зайди в папку <strong>Downloads</strong> и удали ненужные файлы.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_backup_contacts',
+        emoji: '👥',
+        chip: 'Перенос данных',
+        chipClass: 'chip-blue',
+        title: 'Как не потерять контакты и чаты',
+        short: 'Как сохранить номера и переписки перед сменой смартфона.',
+        steps: `
+          <div class="modal-box">
+            <h4>Контакты и переписки</h4>
+            <p>1. В настройках аккаунта Google (или iCloud) включи синхронизацию <strong>«Контакты»</strong> — тогда на новом телефоне все номера подтянутся сами.<br>
+               2. В <strong>WhatsApp</strong> зайди в Настройки → Чаты → <strong>Резервная копия чатов</strong> и нажми «Сохранить».<br>
+               3. В <strong>Telegram</strong> ничего делать не нужно — все переписки уже хранятся в облаке.</p>
+          </div>
+        `
+      },
+      {
+        id: 'guide_bluetooth',
+        emoji: '🎧',
+        chip: 'Аксессуары',
+        chipClass: 'chip-lavender',
+        title: 'Как подключить наушники или колонку',
+        short: 'Если телефон не видит устройство по Bluetooth — вот решение.',
+        steps: `
+          <div class="modal-box">
+            <h4>Простая инструкция</h4>
+            <p>1. Заряди наушники или колонку и включи их.<br>
+               2. Зажми кнопку питания на <strong>5 секунд</strong>, пока индикатор не начнёт быстро мигать (это режим сопряжения).<br>
+               3. На телефоне зайди в <strong>Настройки → Bluetooth</strong>, включи его и нажми на название устройства в списке.</p>
+          </div>
+        `
+      }
+    ];
+
+    function renderGuides() {
+      const grid = document.getElementById('guidesGrid');
+      const input = document.getElementById('guideSearchInput');
+      if (!grid) return;
+
+      const q = (input ? input.value : '').trim().toLowerCase();
+      const filtered = guidesData.filter(g =>
+        !q ||
+        g.title.toLowerCase().includes(q) ||
+        g.short.toLowerCase().includes(q) ||
+        g.chip.toLowerCase().includes(q) ||
+        g.steps.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--on-surface-muted); grid-column: 1 / -1;">По запросу «${q}» гайд пока не найден. Попробуй другое слово (например: фото, музыка, память).</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(g => {
+        modalData[g.id] = {
+          chip: `Гайд • ${g.chip}`,
+          chipClass: g.chipClass,
+          title: g.title,
+          html: g.steps
+        };
+        return `
+          <article class="m3-card ripple-target" onclick="openModal('${g.id}')">
+            <div>
+              <div class="news-shape" style="background: var(--blue-container); color: var(--blue);">${g.emoji}</div>
+              <div class="card-top">
+                <span class="chip ${g.chipClass}">${g.chip}</span>
+                <span class="source-tag">Инструкция</span>
               </div>
+              <h3>${g.title}</h3>
+              <p>${g.short}</p>
             </div>
-            <p class="project-desc">Настольный 5-осевой робот с металлической кинематикой на подшипниках 608ZZ и выразительной светодиодной матрицей 16×16.</p>
-            <div class="calc-grid">
-              <div class="calc-badge">
-                <div class="calc-label">Момент плеча</div>
-                <div class="calc-value">~9.6 кг·см</div>
-                <div class="calc-note">Впритык к MG996R (9–11)</div>
-              </div>
-              <div class="calc-badge">
-                <div class="calc-label">Питание (пик)</div>
-                <div class="calc-value">6–8 А / 5V</div>
-                <div class="calc-note">Нужен БП 5V / 10A</div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer" style="color: var(--peach);">
-            <span>Открыть паспорт и чат</span><span>→</span>
-          </div>
-        </article>
-
-        <!-- Проект 2: Синапс А -->
-        <article class="project-card ripple-target" onclick="openModal('synapse')">
-          <div>
-            <div class="project-header">
-              <div class="project-avatar avatar-synapse" aria-hidden="true">🧠</div>
-              <div class="project-title-wrap">
-                <span class="chip chip-lavender" style="margin-bottom: 6px;">Wearable AI &bull; Axon inc.</span>
-                <h3>Синапс А</h3>
-                <div class="project-subtitle">4 ГБ ОЗУ &bull; 32 ГБ ПЗУ &bull; eSIM/SIM &bull; Экран</div>
-              </div>
-            </div>
-            <p class="project-desc">Носимый ИИ-коммуникатор в формате перчатки/напальчника с экраном на тыльной стороне руки, кнопкой на пальце и наушником-клипсой.</p>
-            <div class="calc-grid">
-              <div class="calc-badge">
-                <div class="calc-label">Память под ИИ</div>
-                <div class="calc-value">4 ГБ / 32 ГБ</div>
-                <div class="calc-note">Квантизация 4-bit (Q4)</div>
-              </div>
-              <div class="calc-badge">
-                <div class="calc-label">Связь и ввод</div>
-                <div class="calc-value">eSIM + 1 кнопка</div>
-                <div class="calc-note">Наушник-клипса</div>
-              </div>
-            </div>
-          </div>
-          <div class="card-footer" style="color: var(--lavender);">
-            <span>Открыть паспорт и чат</span><span>→</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Форма: Предложить идею девайса -->
-      <div class="idea-card">
-        <h3>✨ Предложить идею девайса</h3>
-        <p class="idea-subtitle">Напиши любую сырую идею — Gemini превратит её в готовый инженерный концепт с железом и расчётами, и карточка сразу появится в списке выше.</p>
-        <form onsubmit="submitDeviceIdea(event)">
-          <div class="idea-form-grid">
-            <input type="text" id="ideaAuthor" class="m3-input" placeholder="Твоё имя (например, Алекс)">
-            <input type="text" id="ideaTitle" class="m3-input" placeholder="Название или суть девайса" required>
-          </div>
-          <textarea id="ideaDesc" class="m3-textarea" placeholder="Опиши, что должен делать девайс, какой корпус, датчики или экран ты видишь..." required></textarea>
-          <div class="idea-actions">
-            <span class="chip chip-blue" id="ideaStatus">Готов к генерации</span>
-            <button type="submit" class="btn-pill btn-primary ripple-target" id="ideaSubmitBtn">
-              <span class="ai-spinner"></span>
-              <span id="ideaBtnText">✨ Допилить с помощью ИИ и добавить</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ================= ВКЛАДКА 3: СВЕЖИЙ ОТЧЁТ ================= -->
-    <section class="tab-panel" id="panel-report">
-      <div class="reader-card">
-        <div class="reader-toolbar">
-          <div class="reader-file">📄 daily_report.md <span class="chip chip-mint" style="padding: 2px 10px; font-size: 11px;">Обновлено</span></div>
-          <button class="btn-pill btn-tonal ripple-target" style="padding: 8px 16px; font-size: 13px;" onclick="copyCardsCode()">Скопировать HTML карточек</button>
-        </div>
-        <div class="reader-body">
-          <div class="reader-quote">
-            «Приветствую, босс! Главный инженер <strong>JORa</strong> на связи. Тёплые тёмные пастельные тона интерфейса настроены, кофе сварен, серверы шевелятся. Вот готовый отчёт по свежей повестке и нашим внутренним железячным проектам.»
-          </div>
-
-          <div class="reader-section">
-            <h3>🛠️ Инженерная сводка по Олли</h3>
-            <ul class="reader-list">
-              <li><strong>Крутящий момент:</strong> при массе ~600–800 г и плече 12 см нагрузка достигает <code>0.8 × 12 ≈ 9.6 кг·см</code>. Нужен металлический редуктор для MG996R и балансир/пружина.</li>
-              <li><strong>Питание по току:</strong> в пике сервоприводы и матрица 16×16 тянут до <strong>6–8 А</strong> по 5V. Рекомендуется отдельный импульсный БП <strong>5V / 10A</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="reader-section">
-            <h3>📦 Готовый HTML-код карточек</h3>
-            <div class="code-box" id="htmlSnippet">&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-6"&gt;
-  &lt;div class="project-card"&gt;
-    &lt;h3&gt;Олли — 5-осевой робот&lt;/h3&gt;
-    &lt;p&gt;MG996R, MG90S, подшипники 608ZZ, матрица 16x16, PLA+. Питание 5V/10A.&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;div class="project-card"&gt;
-    &lt;h3&gt;Синапс А — носимый ИИ&lt;/h3&gt;
-    &lt;p&gt;Axon inc. Перчатка-коммуникатор, 4 ГБ ОЗУ, eSIM/SIM, наушник-клипса.&lt;/p&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <div class="card-footer"><span>Открыть гайд</span><span>→</span></div>
+          </article>
+        `;
+      }).join('');
+    }  
   </main>
 
   <!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
