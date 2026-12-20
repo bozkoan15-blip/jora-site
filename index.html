@@ -1,159 +1,183 @@
-<!DOCTYPE html>
-<html lang="ru" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JORa — Техно-портал в стиле Google Material 3 Expressive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #131316;
-      --surface: #1b1b1f;
-      --surface-elevated: #232329;
-      --surface-hover: #2a2a32;
-      --outline: rgba(255, 255, 255, 0.08);
-      --outline-subtle: rgba(255, 255, 255, 0.14);
-      --text: #e6e4ec;
-      --text-muted: #9e9aa8;
-      --primary: #a8c7fa;
-      --primary-on: #062e6f;
-      --lavender: #d3b8ff;
-      --peach: #ffcfb3;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      --radius-xl: 32px;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-pill: 999px;
-    }
-
-    html[data-theme="light"] {
-      --bg: #f6f4fa;
-      --surface: #ffffff;
-      --surface-elevated: #efebf7;
-      --surface-hover: #e6e0f2;
-      --outline: rgba(20, 18, 28, 0.08);
-      --outline-subtle: rgba(20, 18, 28, 0.14);
-      --text: #1c1b22;
-      --text-muted: #5d5968;
-      --primary: #3b6fd4;
-      --primary-on: #ffffff;
-      --lavender: #7c4dff;
-      --peach: #e87a46;
-      --shadow: 0 20px 50px rgba(45, 35, 75, 0.1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(168, 199, 250, 0.10), transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(211, 184, 255, 0.10), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(255, 207, 179, 0.08), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.55;
-      transition: background-color 0.35s ease, color 0.35s ease;
-      overflow-x: hidden;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 20px 120px;
-    }
-
-    /* HEADER */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: rgba(27, 27, 31, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--outline-subtle);
-      border-radius: var(--radius-pill);
-      padding: 10px 14px 10px 12px;
-      box-shadow: var(--shadow);
-      position: sticky;
-      top: 16px;
-      z-index: 40;
-      margin-bottom: 26px;
-    }
-
-    html[data-theme="light"] .topbar {
-      background: rgba(255, 255, 255, 0.78);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      flex-shrink: 0;
-    }
-
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #c5d9ff, #d8c2ff, #ffd6be);
-      color: #16151d;
-      display: grid;
-      place-items: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 18px;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.35s ease;
-    }
-
-    .brand:hover .brand-badge {
-      transform: rotate(-8deg) scale(1.06);
-      border-radius: 50%;
-    }
-
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.02em;
-    }
-
-    .nav-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-pill);
-      padding: 4px;
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 9px 18px;
-      border-radius: var(--radius-pill);
+<!-- ... existing code ... -->
+    /* =====================================================================
+       MODAL DIALOG
+       ===================================================================== */
+<!-- ... existing code ... -->
+    /* =====================================================================
+       INTERACTIVE BURMESE CAT MASCOT
+       ===================================================================== */
+    .cat-mascot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 96px;
+      height: 108px;
+      z-index: 90;
+      pointer-events: auto;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-      white-space: nowrap;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: translate3d(120px, 120px, 0);
+      will-change: transform;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.38));
+      transition: opacity 0.3s ease;
     }
 
-    .nav-btn:hover { color: var(--text); }
+    .cat-mascot.hidden-cat {
+      opacity: 0;
+      pointer-events: none;
+    }
 
-    .nav-btn.active {
-      background: var(--surface-hover);
-      color: var(--primary);
-      box-shadow: inset 0 0 0 1px var(--outline-subtle);
+    .cat-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-origin: center bottom;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-mascot.jumping .cat-inner {
+      animation: catJump 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes catJump {
+      0% { transform: translateY(0) scale(1, 1); }
+      30% { transform: translateY(-20px) scale(0.95, 1.08) rotate(-4deg); }
+      60% { transform: translateY(-8px) scale(1.04, 0.96) rotate(4deg); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .cat-mascot.purring .cat-inner {
+      animation: catPurr 0.18s ease-in-out infinite alternate;
+    }
+
+    @keyframes catPurr {
+      0% { transform: rotate(-3deg) scale(1.04); }
+      100% { transform: rotate(3deg) scale(1.06); }
+    }
+
+    .cat-mascot.tilting .cat-inner {
+      transform: rotate(-10deg) translateY(-4px);
+    }
+
+    .cat-tail {
+      transform-origin: 68px 78px;
+      animation: catTailWag 2.8s ease-in-out infinite;
+    }
+
+    @keyframes catTailWag {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    .cat-ear-left {
+      transform-origin: 30px 30px;
+      transition: transform 0.25s ease;
+    }
+    .cat-ear-right {
+      transform-origin: 66px 30px;
+      transition: transform 0.25s ease;
+    }
+
+    .cat-mascot.wiggle-ears .cat-ear-left {
+      animation: earWiggleL 0.4s ease;
+    }
+    .cat-mascot.wiggle-ears .cat-ear-right {
+      animation: earWiggleR 0.4s ease;
+    }
+
+    @keyframes earWiggleL {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-16deg); }
+      70% { transform: rotate(6deg); }
+    }
+    @keyframes earWiggleR {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(16deg); }
+      70% { transform: rotate(-6deg); }
+    }
+
+    .cat-blep {
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .cat-mascot.blepping .cat-blep,
+    .cat-mascot:hover .cat-blep {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cat-eyes-open {
+      transition: opacity 0.2s ease;
+    }
+    .cat-eyes-closed {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .cat-mascot.sleeping .cat-eyes-open {
+      opacity: 0;
+    }
+    .cat-mascot.sleeping .cat-eyes-closed {
+      opacity: 1;
+    }
+    .cat-mascot.sleeping .cat-tail {
+      animation-duration: 7s;
+    }
+
+    .cat-bubble {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px) scale(0.85);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-subtle);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cat-bubble.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .cat-zzz {
+      position: absolute;
+      top: -18px;
+      right: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--lavender);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cat-mascot.sleeping .cat-zzz {
+      animation: zzzFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translate(10px, -18px) scale(1.15); }
+    }
+
+    .cat-particle {
+      position: fixed;
+      z-index: 95;
+      font-size: 18px;
+      pointer-events: none;
+      animation: particleRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    @keyframes particleRise {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -60px) scale(1.25); }
     }
 
     .nav-actions {
@@ -163,1149 +187,295 @@
       flex-shrink: 0;
     }
 
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--outline-subtle);
-      background: var(--surface-elevated);
-      color: var(--text);
-      font-size: 17px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-hover);
-      transform: scale(1.06);
-    }
-
-    .icon-btn.off { opacity: 0.45; }
-
-    /* HERO */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--outline-subtle);
-      border-radius: var(--radius-xl);
-      padding: 46px 44px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 32px;
-      align-items: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 36px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--outline-subtle);
-      color: var(--lavender);
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(32px, 4.8vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-
-    .grad-blue { color: var(--primary); }
-    .grad-peach { color: var(--peach); }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 16px;
-      max-width: 520px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-on);
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 13px 24px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .hero-visual {
-      display: grid;
-      place-items: center;
-      min-height: 220px;
-    }
-
-    /* СПОКОЙНАЯ МОРФИНГ-ФИГУРА (БЕЗ РЕАКЦИИ НА НАЖАТИЕ) */
-    .morph-blob {
-      width: 220px;
-      height: 220px;
-      background: linear-gradient(135deg, #c2d7ff 0%, #d9bfff 50%, #ffd2b8 100%);
-      border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 22px 60px rgba(176, 165, 255, 0.26);
-      animation: morphShape 9s ease-in-out infinite;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    @keyframes morphShape {
-      0%, 100% { border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%; }
-      33% { border-radius: 58% 42% 38% 62% / 56% 62% 38% 44%; }
-      66% { border-radius: 46% 54% 64% 36% / 36% 52% 48% 64%; }
-    }
-
-    .morph-text {
-      text-align: center;
-      color: #15141c;
-    }
-
-    .morph-text .logo-big {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      display: block;
-      line-height: 1;
-    }
-
-    .morph-text span {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      opacity: 0.72;
-    }
-
-    /* SECTIONS */
-    .tab-panel {
-      display: none;
-      animation: fadeUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .tab-panel.active { display: block; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head span {
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--outline-subtle);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background-color 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      background: var(--surface-elevated);
-      border-color: rgba(168, 199, 250, 0.35);
-    }
-
-    .card-emoji {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--outline);
-      display: grid;
-      place-items: center;
-      font-size: 23px;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-      background: rgba(168, 199, 250, 0.12);
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-    }
-
-    .tag.peach {
-      color: var(--peach);
-      background: rgba(255, 207, 179, 0.13);
-    }
-
-    .tag.lavender {
-      color: var(--lavender);
-      background: rgba(211, 184, 255, 0.13);
-    }
-
-    .source { font-size: 12px; color: var(--text-muted); }
-
-    .card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 19px;
-      line-height: 1.28;
-      letter-spacing: -0.015em;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 14px;
-      flex: 1;
-    }
-
-    /* IDEA LAB */
-    .idea-lab {
-      background: var(--surface);
-      border: 1px solid var(--outline-subtle);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .idea-lab h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .idea-lab p {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      margin-bottom: 14px;
-    }
-
-    .idea-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .input {
-      flex: 1;
-      min-width: 240px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--outline-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .input:focus { border-color: var(--primary); }
-
-    /* MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 8, 12, 0.72);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 80;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--outline-subtle);
-      border-radius: var(--radius-xl);
-      width: 100%;
-      max-width: 680px;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .modal-head h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px;
-      line-height: 1.2;
-    }
-
-    .modal-body {
-      color: var(--text-muted);
-      font-size: 14.5px;
-      white-space: pre-line;
-      margin-bottom: 18px;
-    }
-
-    .specs-box {
-      background: var(--surface-elevated);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 18px;
-      font-size: 13.5px;
-      color: var(--text);
-    }
-
-    .chat-box {
-      border-top: 1px solid var(--outline-subtle);
-      padding-top: 16px;
-    }
-
-    .chat-box h4 {
-      font-size: 14px;
-      margin-bottom: 10px;
-      color: var(--lavender);
-    }
-
-    .chat-messages {
-      max-height: 190px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-right: 4px;
-    }
-
-    .msg {
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      max-width: 88%;
-      line-height: 1.45;
-    }
-
-    .msg.user {
-      background: var(--primary);
-      color: var(--primary-on);
-      align-self: flex-end;
-      font-weight: 500;
-    }
-
-    .msg.ai {
-      background: var(--surface-elevated);
-      color: var(--text);
-      border: 1px solid var(--outline);
-      align-self: flex-start;
-    }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--surface-elevated);
-      color: var(--text);
-      border: 1px solid var(--outline-subtle);
-      border-radius: var(--radius-pill);
-      padding: 10px 18px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* КОТ, ГУЛЯЮЩИЙ ПО НИЖНЕЙ ГРАНИ */
-    .cat-walker {
-      position: fixed;
-      bottom: 2px;
-      left: 0;
-      width: 90px;
-      height: 82px;
-      z-index: 90;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      will-change: transform;
-      transition: opacity 0.25s ease;
-    }
-
-    .cat-walker.hidden-cat {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .cat-stage {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-origin: center bottom;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .cat-walker.facing-left svg {
-      transform: scaleX(-1);
-    }
-
-    .cat-walker.walking .cat-stage {
-      animation: catWalkBob 0.36s ease-in-out infinite alternate;
-    }
-
-    @keyframes catWalkBob {
-      from { transform: translateY(0px); }
-      to { transform: translateY(-4px); }
-    }
-
-    .cat-walker.walking .cat-paw-l {
-      animation: pawStep 0.36s ease-in-out infinite alternate;
-    }
-
-    .cat-walker.walking .cat-paw-r {
-      animation: pawStep 0.36s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes pawStep {
-      from { transform: translateY(0px); }
-      to { transform: translateY(-3.5px); }
-    }
-
-    .cat-walker.excited .cat-stage {
-      animation: catJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes catJump {
-      0% { transform: translateY(0) scale(1, 1); }
-      30% { transform: translateY(-20px) scale(0.92, 1.1); }
-      62% { transform: translateY(-6px) scale(1.06, 0.94); }
-      100% { transform: translateY(0) scale(1, 1); }
-    }
-
-    .cat-walker.purring .cat-stage {
-      animation: catPurr 0.16s ease-in-out infinite alternate;
-    }
-
-    @keyframes catPurr {
-      from { transform: rotate(-2.5deg) scale(1.04); }
-      to { transform: rotate(2.5deg) scale(1.05); }
-    }
-
-    .cat-tail {
-      transform-origin: 64px 58px;
-      animation: tailSway 2.8s ease-in-out infinite;
-    }
-
-    @keyframes tailSway {
-      0%, 100% { transform: rotate(-8deg); }
-      50% { transform: rotate(16deg); }
-    }
-
-    .cat-eyes-closed, .cat-eyes-happy { opacity: 0; }
-
-    .cat-walker.sleeping .cat-eyes-open,
-    .cat-walker.sleeping .cat-eyes-happy { opacity: 0; }
-    .cat-walker.sleeping .cat-eyes-closed { opacity: 1; }
-    .cat-walker.sleeping .cat-tail { animation-duration: 7s; }
-
-    .cat-walker.happy .cat-eyes-open { opacity: 0; }
-    .cat-walker.happy .cat-eyes-happy { opacity: 1; }
-
-    .cat-blep { opacity: 0; transition: opacity 0.15s ease; }
-    .cat-walker.blepping .cat-blep,
-    .cat-walker:hover .cat-blep { opacity: 1; }
-
-    .cat-bubble {
-      position: absolute;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%) translateY(6px) scale(0.9);
-      background: var(--surface-elevated);
-      color: var(--text);
-      border: 1px solid var(--outline-subtle);
-      border-radius: 12px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .cat-bubble.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-
-    .cat-zzz {
-      position: absolute;
-      bottom: 74px;
-      right: 4px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 12px;
-      color: var(--text-muted);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .cat-walker.sleeping .cat-zzz {
-      animation: zzzFloat 2.4s ease-in-out infinite;
-    }
-
-    @keyframes zzzFloat {
-      0% { opacity: 0; transform: translate(0, 6px); }
-      40% { opacity: 1; }
-      100% { opacity: 0; transform: translate(8px, -16px); }
-    }
-
-    .cat-fx {
-      position: fixed;
-      z-index: 95;
-      font-size: 16px;
-      pointer-events: none;
-      animation: fxRise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    }
-
-    @keyframes fxRise {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.75); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -54px) scale(1.25); }
-    }
-
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; padding: 32px 24px; }
-      .topbar { flex-wrap: wrap; border-radius: 24px; }
-      .nav-pills { order: 3; width: 100%; justify-content: center; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <!-- HEADER -->
-    <header class="topbar">
-      <a href="#" class="brand" id="brandHome">
-        <div class="brand-badge">J</div>
-        <span class="brand-name">JORa</span>
+    /* =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== */
+<!-- ... existing code ... -->
+      <a href="#" class="brand ripple-target" onclick="switchTab('news'); return false;">
+        <div class="brand-morph"><span>J</span></div>
+        <div class="brand-text">
+          <span class="brand-name">JORa</span>
+        </div>
       </a>
 
-      <nav class="nav-pills" aria-label="Навигация">
-        <button class="nav-btn active" data-tab="news">Новости</button>
-        <button class="nav-btn" data-tab="projects">Авторские проекты</button>
-      </nav>
+      <!-- Вкладки с плавающим индикатором -->
+      <div class="nav-tabs" id="navTabs">
+        <div class="nav-indicator" id="navIndicator"></div>
+        <button class="nav-tab active ripple-target" data-tab="news" onclick="switchTab('news')">Новости</button>
+        <button class="nav-tab ripple-target" data-tab="projects" onclick="switchTab('projects')">Авторские проекты</button>
+      </div>
 
+      <!-- Кнопки действий (Кот и Тема) -->
       <div class="nav-actions">
-        <button class="icon-btn" id="catToggle" title="Включить / скрыть кота">🐾</button>
-        <button class="icon-btn" id="themeToggle" title="Сменить тему">☀️</button>
-        <button class="icon-btn" id="keyBtn" title="Ключ Gemini API">🔑</button>
+        <button class="theme-btn ripple-target" id="catToggle" onclick="toggleCat()" title="Показать/скрыть кота" aria-label="Показать или скрыть кота-маскота">
+          <span id="catToggleIcon">🐾</span>
+        </button>
+        <button class="theme-btn ripple-target" id="themeToggle" onclick="toggleTheme()" title="Переключить тему" aria-label="Переключить светлую или тёмную тему">
+          <span id="themeIcon">☀️</span>
+        </button>
       </div>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-      <div>
-        <div class="hero-pill">✦ Material 3 Expressive • ИИ-лаборатория</div>
-        <h1>
-          Технологии,<br />
-          <span class="grad-blue">железо</span> и <span class="grad-peach">ИИ</span>
-        </h1>
-        <p>
-          Личный техно-портал JORa. Следи за новостями индустрии, изучай авторские проекты Олли и Синапс А — или предложи свою идею девайса, и ИИ допилит её прямо здесь.
-        </p>
-        <div class="hero-actions">
-          <button class="btn-primary" id="openProjectsBtn">Открыть проекты →</button>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="morph-blob" id="heroBlob">
-          <div class="morph-text">
-            <span class="logo-big">JORa</span>
-            <span>AI STUDIO</span>
+    </nav>
+  </header>
+<!-- ... existing code ... -->
+          <div class="hero-actions">
+            <button class="btn-pill btn-primary ripple-target" onclick="switchTab('projects')">
+              Авторские проекты →
+            </button>
           </div>
         </div>
-      </div>
+<!-- ... existing code ... -->
     </section>
 
-    <!-- TAB: NEWS -->
-    <section class="tab-panel active" id="tab-news">
-      <div class="section-head">
-        <h2>Топ-3 новости к этому часу</h2>
-        <span>Свежий дайджест технологий и железа</span>
-      </div>
-      <div class="grid" id="newsGrid"></div>
-    </section>
+  </main>
 
-    <!-- TAB: PROJECTS -->
-    <section class="tab-panel" id="tab-projects">
-      <div class="idea-lab">
-        <h3>💡 Предложить идею девайса</h3>
-        <p>Опиши любую сырую идею — ИИ превратит её в готовый концепт и добавит карточку в список ниже.</p>
-        <div class="idea-row">
-          <input class="input" id="ideaInput" type="text" placeholder="Например: Умная лампа с подстройкой света под настроение и погоду" />
-          <button class="btn-primary" id="generateIdeaBtn">Допилить с ИИ</button>
-        </div>
-      </div>
-
-      <div class="section-head">
-        <h2>Авторские проекты</h2>
-        <span>Нажми на карточку, чтобы открыть паспорт и чат разработчика</span>
-      </div>
-      <div class="grid" id="projectsGrid"></div>
-    </section>
-  </div>
-
-  <!-- MODAL -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <div>
-          <div id="modalTag" class="tag" style="display:inline-block;margin-bottom:8px;"></div>
-          <h3 id="modalTitle"></h3>
-        </div>
-        <button class="icon-btn" id="closeModalBtn" title="Закрыть">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="specs-box" id="modalSpecs" style="display:none;"></div>
-
-      <div class="chat-box" id="chatBox" style="display:none;">
-        <h4>🛠 Чат разработчика (доработка проекта)</h4>
-        <div class="chat-messages" id="chatMessages"></div>
-        <div class="idea-row">
-          <input class="input" id="chatInput" type="text" placeholder="Напиши правку: например, замени сервы или пересчитай питание" />
-          <button class="btn-primary" id="chatSendBtn">Отправить</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast"></div>
-
-  <!-- КОТ НА НИЖНЕЙ ГРАНИ -->
-  <div class="cat-walker" id="catWalker" title="Погладь меня">
-    <div class="cat-bubble" id="catBubble">мяу</div>
+  <!-- ================= ИНТЕРАКТИВНЫЙ БУРМАНСКИЙ КОТ ================= -->
+  <div class="cat-mascot" id="catMascot" role="button" tabindex="0" aria-label="Интерактивный бурманский кот — нажми, чтобы погладить">
+    <div class="cat-bubble" id="catBubble">Мяу!</div>
     <div class="cat-zzz">zZz</div>
-    <div class="cat-stage">
-      <svg viewBox="0 0 92 84" width="90" height="82" xmlns="http://www.w3.org/2000/svg">
-        <!-- Хвостик -->
-        <g class="cat-tail">
-          <path d="M62 59 C78 58 84 44 79 30" fill="none" stroke="#2f1c14" stroke-width="6.5" stroke-linecap="round"/>
-        </g>
+    <div class="cat-inner">
+      <svg viewBox="0 0 96 108" width="96" height="108" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="burmeseFur" cx="45%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#6e4427" />
+            <stop offset="55%" stop-color="#452716" />
+            <stop offset="100%" stop-color="#28140b" />
+          </radialGradient>
+          <radialGradient id="burmeseMuzzle" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#351b0e" />
+            <stop offset="100%" stop-color="#1c0d06" />
+          </radialGradient>
+          <linearGradient id="catEyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#d9f05c" />
+            <stop offset="100%" stop-color="#9cb828" />
+          </linearGradient>
+        </defs>
+
+        <!-- Машущий хвостик -->
+        <path class="cat-tail" d="M 67 78 C 82 74, 88 60, 82 48 C 79 42, 73 45, 76 52 C 79 59, 75 68, 64 72 Z" fill="#3a2012" stroke="#221007" stroke-width="1.5"/>
+
         <!-- Тело -->
-        <path d="M26 70 C24 52 30 40 44 40 C58 40 66 52 64 70 Z" fill="#3a2319"/>
-        <!-- Лапки (шагают) -->
-        <rect class="cat-paw-l" x="29" y="68" width="10" height="7" rx="3.5" fill="#22130d"/>
-        <rect class="cat-paw-r" x="50" y="68" width="10" height="7" rx="3.5" fill="#22130d"/>
-        <!-- Голова с острыми ушами -->
-        <g class="cat-head">
-          <path d="M22 38 L19 13 L34 23 C38 21 50 21 54 23 L69 13 L66 38 C66 50 56 55 44 55 C32 55 22 50 22 38 Z" fill="#3d251b"/>
-          <ellipse cx="44" cy="43" rx="13" ry="9" fill="#26150f"/>
-          <!-- Обычные янтарные глаза -->
-          <g class="cat-eyes-open">
-            <path d="M29 35 L40 37 C39 40.5 31 40.5 29 35 Z" fill="#d9ee3f"/>
-            <path d="M59 35 L48 37 C49 40.5 57 40.5 59 35 Z" fill="#d9ee3f"/>
-            <rect class="cat-pupil" x="33.8" y="35.4" width="2.2" height="4.4" rx="1" fill="#14110f"/>
-            <rect class="cat-pupil" x="52.0" y="35.4" width="2.2" height="4.4" rx="1" fill="#14110f"/>
-          </g>
-          <!-- Счастливые глаза ^ ^ -->
-          <g class="cat-eyes-happy">
-            <path d="M29 38 Q34 32 39 38" fill="none" stroke="#d9ee3f" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M49 38 Q54 32 59 38" fill="none" stroke="#d9ee3f" stroke-width="2.4" stroke-linecap="round"/>
-          </g>
-          <!-- Спящие глаза -->
-          <g class="cat-eyes-closed">
-            <path d="M29 37 Q34 40 39 37" fill="none" stroke="#160c08" stroke-width="2" stroke-linecap="round"/>
-            <path d="M49 37 Q54 40 59 37" fill="none" stroke="#160c08" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <!-- Нос -->
-          <path d="M41.5 41.5 L46.5 41.5 L44 44.5 Z" fill="#150b07"/>
-          <!-- Усики -->
-          <line x1="25" y1="43" x2="11" y2="41" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-          <line x1="25" y1="46" x2="13" y2="48" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-          <line x1="63" y1="43" x2="77" y2="41" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-          <line x1="63" y1="46" x2="75" y2="48" stroke="#d8cfc8" stroke-width="1" opacity="0.7"/>
-          <!-- Язычок -->
-          <path class="cat-blep" d="M42.5 46.5 C42.5 49.8 46.5 50 47 46.5 Z" fill="#eb8297"/>
+        <ellipse cx="48" cy="78" rx="22" ry="18" fill="url(#burmeseFur)" stroke="#221007" stroke-width="1.5"/>
+        <!-- Лапки -->
+        <ellipse cx="38" cy="92" rx="7" ry="5" fill="#2b160c" />
+        <ellipse cx="58" cy="92" rx="7" ry="5" fill="#2b160c" />
+
+        <!-- Левое ухо -->
+        <g class="cat-ear-left">
+          <path d="M 24 38 L 19 10 L 42 26 Z" fill="#331b0e" stroke="#221007" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M 26 34 L 23 17 L 37 27 Z" fill="#7c4b3b" opacity="0.55"/>
+        </g>
+
+        <!-- Правое ухо -->
+        <g class="cat-ear-right">
+          <path d="M 72 38 L 77 10 L 54 26 Z" fill="#331b0e" stroke="#221007" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M 70 34 L 73 17 L 59 27 Z" fill="#7c4b3b" opacity="0.55"/>
+        </g>
+
+        <!-- Голова -->
+        <ellipse cx="48" cy="44" rx="28" ry="23" fill="url(#burmeseFur)" stroke="#221007" stroke-width="1.5"/>
+
+        <!-- Тёмная маска на мордочке (характерная для бурмы) -->
+        <ellipse cx="48" cy="50" rx="13" ry="9" fill="url(#burmeseMuzzle)" opacity="0.88"/>
+
+        <!-- Открытые ярко-жёлто-зелёные глаза -->
+        <g class="cat-eyes-open">
+          <ellipse cx="35" cy="41" rx="7.5" ry="6.2" fill="url(#catEyeGrad)" stroke="#1e0e06" stroke-width="1.4"/>
+          <ellipse cx="61" cy="41" rx="7.5" ry="6.2" fill="url(#catEyeGrad)" stroke="#1e0e06" stroke-width="1.4"/>
+          <!-- Зрачки (следуют за курсором) -->
+          <ellipse id="pupilLeft" cx="35" cy="41" rx="2.4" ry="4.6" fill="#0d0805"/>
+          <ellipse id="pupilRight" cx="61" cy="41" rx="2.4" ry="4.6" fill="#0d0805"/>
+          <!-- Блики -->
+          <circle cx="33" cy="38.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+          <circle cx="59" cy="38.5" r="1.5" fill="#ffffff" opacity="0.9"/>
+        </g>
+
+        <!-- Закрытые глаза (сон) -->
+        <g class="cat-eyes-closed" stroke="#1e0e06" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <path d="M 28 42 Q 35 46 42 42"/>
+          <path d="M 54 42 Q 61 46 68 42"/>
+        </g>
+
+        <!-- Носик -->
+        <path d="M 45 48.5 Q 48 47 51 48.5 L 48 52 Z" fill="#180b05"/>
+
+        <!-- Ротик -->
+        <path d="M 48 52 L 48 54 M 48 54 Q 44.5 56.5 42 54.5 M 48 54 Q 51.5 56.5 54 54.5" stroke="#180b05" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+        <!-- Крошечный розовый язычок (blep) -->
+        <path class="cat-blep" d="M 45.5 54.8 C 45.5 58.6, 50.5 58.6, 50.5 54.8 Z" fill="#f28ca6" stroke="#c85c79" stroke-width="0.6"/>
+
+        <!-- Усики -->
+        <g stroke="#e8dfd5" stroke-width="1" stroke-linecap="round" opacity="0.72">
+          <line x1="25" y1="49" x2="8" y2="46"/>
+          <line x1="24" y1="52" x2="7" y2="53"/>
+          <line x1="26" y1="55" x2="10" y2="59"/>
+          <line x1="71" y1="49" x2="88" y2="46"/>
+          <line x1="72" y1="52" x2="89" y2="53"/>
+          <line x1="70" y1="55" x2="86" y2="59"/>
         </g>
       </svg>
     </div>
   </div>
 
-  <script>
-    /* 1. ДАННЫЕ */
-    const newsItems = [
-      {
-        id: 'news-1', emoji: '🤖', tag: 'ИИ & Индустрия', tagClass: '', source: 'The Verge',
-        title: 'ИИ в 2026-м: прорывы и народный бунт',
-        excerpt: 'Как локальные нейросети и умные агенты меняют разработку железа и повседневные гаджеты.',
-        body: 'В 2026 году фокус сместился с огромных облачных моделей на компактных агентов, которые работают прямо на ноутбуке или носимых устройствах.\n\nРазработчики всё чаще комбинируют локальные модели с простыми API для расчётов, генерации кода и автоматизации рутинных задач.'
-      },
-      {
-        id: 'news-2', emoji: '🎮', tag: 'Геймдев', tagClass: 'lavender', source: 'The Verge',
-        title: 'GTA VI и ИИ: чудо не случилось',
-        excerpt: 'Эксперты и разработчики сходятся во мнении, что ручная режиссура и физика всё ещё решают.',
-        body: 'Несмотря на хайп вокруг генеративных NPC, крупные студии по-прежнему опираются на выверенные скрипты, анимацию и ручной дизайн миров.\n\nИИ остаётся отличным помощником для прототипирования, но атмосферу игры создают люди.'
-      },
-      {
-        id: 'news-3', emoji: '🎁', tag: 'Гаджеты', tagClass: 'peach', source: 'The Verge',
-        title: 'Последний шанс: скидки перед праздниками',
-        excerpt: 'Подборка полезных аксессуаров для DIY-электроники, 3D-печати и компактных рабочих мест.',
-        body: 'Конец года — лучшее время обновить паяльную станцию, закупить расходники вроде PLA+ или подобрать датчики и сервоприводы для новых домашних проектов.'
-      }
-    ];
-
-    const defaultProjects = [
-      {
-        id: 'ollie', emoji: '🦾', tag: 'Робототехника', tagClass: '', source: 'В разработке',
-        title: 'Олли',
-        excerpt: '5-осевой настольный робот на сервоприводах MG996R и MG90S с матрицей 16×16 и деталями из PLA+.',
-        body: 'Компактный настольный манипулятор и компаньон с 5 степенями свободы. Собирается на 3D-принтере из PLA+, с подшипниками 608ZZ для плавности и светодиодной матрицей 16×16 для эмоций.',
-        specs: '• Оси: 5 степеней свободы\n• Приводы: MG996R (основание/плечо) + MG90S (кисть)\n• Механика: подшипники 608ZZ, корпус PLA+\n• Индикация: матрица 16×16\n• Питание: внешний блок 5–6 В, высокий ток'
-      },
-      {
-        id: 'synapse-a', emoji: '🧤', tag: 'Носимые девайсы', tagClass: 'peach', source: 'Концепт • Axon inc.',
-        title: 'Синапс А',
-        excerpt: 'Умная перчатка-коммуникатор с дисплеем на тыльной стороне ладони, сапфировым стеклом и Synapse OS.',
-        body: 'Концепт минималистичного носимого устройства на каждый день. Управление вынесено на указательный палец (тактильные кнопки + сенсор), экран защищён сапфировым стеклом, а звук идёт через компактный наушник или костную проводимость.',
-        specs: '• Форм-фактор: смарт-перчатка с экраном на тыльной стороне ладони\n• Управление: программируемые кнопки на указательном пальце\n• Связь: SIM / eSIM\n• ОС: облегчённая Android-сборка (Synapse OS)\n• Звук: проводной клипс / костная проводимость'
-      }
-    ];
-
-    let projects = [...defaultProjects];
-    const savedProjects = localStorage.getItem('jora_projects');
-    if (savedProjects) {
-      try {
-        const parsed = JSON.parse(savedProjects);
-        if (Array.isArray(parsed) && parsed.length) projects = parsed;
-      } catch (e) {}
-    }
-
-    let currentProjectId = null;
-    const chatHistories = {};
-    let triggerCatEmotion = () => {};
-
-    /* 2. UI И УТИЛИТЫ */
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(text) {
-      toastEl.textContent = text;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
-    }
-
-    function renderNews() {
-      const grid = document.getElementById('newsGrid');
-      grid.innerHTML = newsItems.map(item => `
-        <article class="card" data-news="${item.id}">
-          <div class="card-emoji">${item.emoji}</div>
-          <div class="card-meta">
-            <span class="tag ${item.tagClass}">${item.tag}</span>
-            <span class="source">${item.source}</span>
-          </div>
-          <h3>${item.title}</h3>
-          <p>${item.excerpt}</p>
-        </article>
-      `).join('');
-      grid.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('click', () => {
-          const item = newsItems.find(n => n.id === card.dataset.news);
-          if (item) {
-            openModal({ ...item, isProject: false });
-            triggerCatEmotion('о, новость!', 'excited');
-          }
-        });
-      });
-    }
-
-    function renderProjects() {
-      const grid = document.getElementById('projectsGrid');
-      grid.innerHTML = projects.map(item => `
-        <article class="card" data-project="${item.id}">
-          <div class="card-emoji">${item.emoji || '🔧'}</div>
-          <div class="card-meta">
-            <span class="tag ${item.tagClass || 'lavender'}">${item.tag || 'Концепт'}</span>
-            <span class="source">${item.source || 'ИИ-лаборатория'}</span>
-          </div>
-          <h3>${item.title}</h3>
-          <p>${item.excerpt}</p>
-        </article>
-      `).join('');
-      grid.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('click', () => {
-          const item = projects.find(p => p.id === card.dataset.project);
-          if (item) {
-            openModal({ ...item, isProject: true });
-            triggerCatEmotion('ооо, железо!', 'happy');
-          }
-        });
-      });
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
-      triggerCatEmotion(tabName === 'projects' ? 'в проекты!' : 'новости!', 'excited');
-    }
-
-    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-    document.getElementById('openProjectsBtn').addEventListener('click', () => {
-      switchTab('projects');
-      document.getElementById('tab-projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    document.getElementById('brandHome').addEventListener('click', (e) => {
-      e.preventDefault();
-      switchTab('news');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    /* Тема */
-    const themeToggle = document.getElementById('themeToggle');
-    themeToggle.addEventListener('click', () => {
-      const html = document.documentElement;
-      const isDark = html.getAttribute('data-theme') !== 'light';
-      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      themeToggle.textContent = isDark ? '🌙' : '☀️';
-      triggerCatEmotion(isDark ? 'ой, светло!' : 'темнота, кайф', 'excited');
-    });
-
-    /* Ключ Gemini API */
-    document.getElementById('keyBtn').addEventListener('click', () => {
-      const current = localStorage.getItem('jora_gemini_key') || '';
-      const next = prompt(
-        'Вставь свой Gemini API-ключ (хранится только в браузере, не попадает на GitHub).\nОставь пустым для демо-режима:',
-        current
-      );
-      if (next !== null) {
-        localStorage.setItem('jora_gemini_key', next.trim());
-        showToast(next.trim() ? '🔑 Ключ ИИ сохранён!' : 'Включён демо-режим ИИ');
-      }
-    });
-
-    /* 3. МОДАЛКА И ЧАТ */
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const chatBox = document.getElementById('chatBox');
-    const chatMessages = document.getElementById('chatMessages');
-
-    function openModal(item) {
-      document.getElementById('modalTag').textContent = item.tag || 'Проект';
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalBody').textContent = item.body || item.excerpt;
-
-      const specsEl = document.getElementById('modalSpecs');
-      if (item.specs) {
-        specsEl.textContent = item.specs;
-        specsEl.style.display = 'block';
-      } else {
-        specsEl.style.display = 'none';
-      }
-
-      if (item.isProject) {
-        currentProjectId = item.id;
-        chatBox.style.display = 'block';
-        if (!chatHistories[item.id]) {
-          chatHistories[item.id] = [
-            { role: 'ai', text: `Привет! Я готов доработать проект «${item.title}». Что меняем в железе, питании или корпусе?` }
-          ];
-        }
-        renderChat();
-      } else {
-        currentProjectId = null;
-        chatBox.style.display = 'none';
-      }
-      modalBackdrop.classList.add('open');
-    }
-
-    function renderChat() {
-      const list = chatHistories[currentProjectId] || [];
-      chatMessages.innerHTML = list.map(m =>
-        `<div class="msg ${m.role === 'user' ? 'user' : 'ai'}">${m.text}</div>`
-      ).join('');
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    document.getElementById('closeModalBtn').addEventListener('click', () => modalBackdrop.classList.remove('open'));
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
-    });
-
-    async function callGemini(promptText) {
-      const key = localStorage.getItem('jora_gemini_key');
-      if (!key) return null;
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-        }
-      );
-      if (!res.ok) throw new Error('API error');
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
-    }
-
-    document.getElementById('generateIdeaBtn').addEventListener('click', async () => {
-      const input = document.getElementById('ideaInput');
-      const raw = input.value.trim();
-      if (!raw) return showToast('Сначала напиши идею девайса!');
-      const btn = document.getElementById('generateIdeaBtn');
-      btn.disabled = true;
-      btn.textContent = 'Думаю...';
-      try {
-        const aiText = await callGemini(
-          `Ты инженер-конструктор портала JORa. Преврати идею "${raw}" в краткий паспорт девайса (3-4 предложения) и список из 4 пунктов спецификации.`
-        );
-        const newProj = {
-          id: 'proj-' + Date.now(), emoji: '✨', tag: 'ИИ-концепт', tagClass: 'lavender',
-          source: aiText ? 'Допилено Gemini' : 'Демо-режим',
-          title: raw.length > 38 ? raw.slice(0, 38) + '…' : raw,
-          excerpt: 'Пользовательская идея, превращённая в инженерный концепт прямо на сайте JORa.',
-          body: aiText || `Концепт на базе идеи: «${raw}».\n\nРекомендуется собрать первый прототип на ESP32-S3 или RP2040, напечатать корпус из PLA+/PETG и предусмотреть питание от Li-Po с контроллером зарядки USB-C.`,
-          specs: '• Контроллер: ESP32-S3 / RP2040\n• Корпус: 3D-печать PLA+\n• Питание: USB-C + Li-Po 3.7 В\n• Статус: Черновой концепт'
-        };
-        projects.unshift(newProj);
-        localStorage.setItem('jora_projects', JSON.stringify(projects));
-        renderProjects();
-        input.value = '';
-        showToast('✨ Новый девайс добавлен в список!');
-        triggerCatEmotion('новый девайс!', 'happy');
-      } catch (e) {
-        showToast('Ошибка ключа API — проверь ключ.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Допилить с ИИ';
-      }
-    });
-
-    document.getElementById('chatSendBtn').addEventListener('click', async () => {
-      if (!currentProjectId) return;
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      chatHistories[currentProjectId].push({ role: 'user', text });
-      input.value = '';
-      renderChat();
-      const proj = projects.find(p => p.id === currentProjectId);
-      let reply = null;
-      try {
-        reply = await callGemini(
-          `Ты инженер-помощник JORa. Проект: "${proj.title}". Характеристики: ${proj.specs}. Пользователь просит: "${text}". Ответь кратко на русском.`
-        );
-      } catch (e) {}
-      chatHistories[currentProjectId].push({
-        role: 'ai',
-        text: reply || `Принял правку для «${proj.title}»: «${text}». (Добавь Gemini API-ключ через кнопку 🔑 для живых расчётов!)`
-      });
-      renderChat();
-    });
-
-    document.getElementById('chatInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') document.getElementById('chatSendBtn').click();
-    });
-
-    /* 4. КОТ, ГУЛЯЮЩИЙ ПО НИЖНЕЙ ГРАНИ И СМОТРЯЩИЙ НА КУРСОР */
-    (function initBottomCat() {
-      const cat = document.getElementById('catWalker');
+  <footer>
+<!-- ... existing code ... -->
+    /* =====================================================================
+       6. ИНТЕРАКТИВНЫЙ БУРМАНСКИЙ КОТ-МАСКОТ
+       ===================================================================== */
+    (function initCatMascot() {
+      const cat = document.getElementById('catMascot');
       const bubble = document.getElementById('catBubble');
+      const pupilL = document.getElementById('pupilLeft');
+      const pupilR = document.getElementById('pupilRight');
       const toggleBtn = document.getElementById('catToggle');
-      const pupils = cat.querySelectorAll('.cat-pupil');
+      const toggleIcon = document.getElementById('catToggleIcon');
+
+      if (!cat || !bubble || !pupilL || !pupilR) return;
 
       let enabled = true;
-      let x = Math.max(40, window.innerWidth * 0.65);
-      let targetX = Math.max(40, window.innerWidth * 0.25);
-      let facingLeft = true;
-      let idleTimer = null;
+      let catX = window.innerWidth - 140;
+      let catY = window.innerHeight - 140;
+      let targetX = catX;
+      let targetY = catY;
+      let mouseX = catX;
+      let mouseY = catY;
+      let lastMove = performance.now();
+      let isSleeping = false;
       let bubbleTimer = null;
-      let pauseTimer = 0;
+      let jumpTimer = null;
+      let blepTimer = null;
+      let purrTimer = null;
+      let tiltTimer = null;
 
-      const clickPhrases = ['ого!', 'прыг!', 'чё кликаешь?', 'мяу!', 'заметил!'];
-      const petPhrases = ['мррр…', 'ещё погладь!', 'кайф~', 'мяу <3', 'я хороший кот'];
-
-      function say(text) {
+      function say(text, duration = 1800) {
+        if (!enabled) return;
         bubble.textContent = text;
         bubble.classList.add('show');
         clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1600);
+        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), duration);
       }
 
-      function spawnFx(symbol) {
-        const rect = cat.getBoundingClientRect();
-        const el = document.createElement('div');
-        el.className = 'cat-fx';
-        el.textContent = symbol;
-        el.style.left = (rect.left + rect.width / 2) + 'px';
-        el.style.top = (rect.top + 10) + 'px';
-        el.style.setProperty('--dx', (Math.random() * 44 - 22) + 'px');
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 880);
+      function spawnParticle(x, y, emoji) {
+        if (!enabled) return;
+        const p = document.createElement('span');
+        p.className = 'cat-particle';
+        p.textContent = emoji;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.setProperty('--dx', `${(Math.random() - 0.5) * 44}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 920);
       }
 
       function wakeUp() {
-        cat.classList.remove('sleeping');
-        clearTimeout(idleTimer);
-        idleTimer = setTimeout(() => {
-          cat.classList.add('sleeping');
-          cat.classList.remove('walking');
-        }, 8000);
+        lastMove = performance.now();
+        if (isSleeping) {
+          isSleeping = false;
+          cat.classList.remove('sleeping');
+          say('О! Я проснулся!', 1400);
+        }
       }
 
-      triggerCatEmotion = (text, mood = 'excited') => {
-        if (!enabled) return;
-        wakeUp();
-        cat.classList.remove('excited', 'happy', 'purring', 'blepping');
-        void cat.offsetWidth;
-        if (mood === 'happy') {
-          cat.classList.add('happy', 'purring', 'blepping');
-          spawnFx('✨');
-          setTimeout(() => cat.classList.remove('happy', 'purring', 'blepping'), 1200);
-        } else {
-          cat.classList.add('excited');
-          setTimeout(() => cat.classList.remove('excited'), 520);
-        }
-        if (text) say(text);
-      };
-
-      /* Слежение зрачками за курсором */
-      window.addEventListener('mousemove', (e) => {
-        if (!enabled) return;
+      function updatePupils() {
         const rect = cat.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + 36;
-        const dx = e.clientX - cx;
-        const dy = e.clientY - cy;
+        const eyeCenterX = rect.left + rect.width / 2;
+        const eyeCenterY = rect.top + 41;
+        const dx = mouseX - eyeCenterX;
+        const dy = mouseY - eyeCenterY;
         const dist = Math.hypot(dx, dy) || 1;
-        const flip = facingLeft ? -1 : 1;
-        const px = (dx / dist) * 1.9 * flip;
-        const py = (dy / dist) * 1.3;
-        pupils.forEach(p => p.setAttribute('transform', `translate(${px}, ${py})`));
+        const maxMove = 2.6;
+        const ox = (dx / dist) * Math.min(maxMove, dist / 28);
+        const oy = (dy / dist) * Math.min(maxMove, dist / 28);
+
+        pupilL.setAttribute('cx', (35 + ox).toFixed(2));
+        pupilL.setAttribute('cy', (41 + oy).toFixed(2));
+        pupilR.setAttribute('cx', (61 + ox).toFixed(2));
+        pupilR.setAttribute('cy', (41 + oy).toFixed(2));
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        // Держим кота слегка сдвинутым от курсора, чтобы не мешать кликам
+        targetX = Math.min(window.innerWidth - 104, Math.max(8, mouseX + 26));
+        targetY = Math.min(window.innerHeight - 116, Math.max(8, mouseY + 26));
         wakeUp();
       });
 
-      /* Реакция на клики по сайту */
-      window.addEventListener('click', (e) => {
-        if (!enabled || e.target.closest('#catWalker') || e.target.closest('.card') || e.target.closest('.nav-btn') || e.target.closest('#themeToggle')) return;
-        triggerCatEmotion(clickPhrases[Math.floor(Math.random() * clickPhrases.length)], 'excited');
+      document.addEventListener('click', (e) => {
+        if (!enabled) return;
+        wakeUp();
+
+        // Если кликнули прямо по коту — гладим его
+        if (e.target.closest('#catMascot')) {
+          cat.classList.add('purring', 'blepping');
+          say('Мррр...', 2000);
+          spawnParticle(catX + 48, catY + 18, '💖');
+          spawnParticle(catX + 24, catY + 26, '💕');
+          spawnParticle(catX + 70, catY + 22, '✨');
+          clearTimeout(purrTimer);
+          purrTimer = setTimeout(() => {
+            cat.classList.remove('purring', 'blepping');
+          }, 1600);
+          return;
+        }
+
+        // Реакция на клики по вкладкам, кнопкам или карточкам
+        const tab = e.target.closest('.nav-tab');
+        const card = e.target.closest('.m3-card, .project-card');
+        const btn = e.target.closest('button');
+
+        cat.classList.remove('jumping');
+        void cat.offsetWidth;
+        cat.classList.add('jumping', 'blepping', 'wiggle-ears');
+        clearTimeout(jumpTimer);
+        jumpTimer = setTimeout(() => cat.classList.remove('jumping', 'wiggle-ears'), 500);
+        clearTimeout(blepTimer);
+        blepTimer = setTimeout(() => cat.classList.remove('blepping'), 1400);
+
+        spawnParticle(e.clientX, e.clientY - 6, Math.random() > 0.5 ? '🐾' : '💖');
+
+        if (tab) {
+          cat.classList.add('tilting');
+          clearTimeout(tiltTimer);
+          tiltTimer = setTimeout(() => cat.classList.remove('tilting'), 700);
+          say(tab.dataset.tab === 'projects' ? 'Проекты!' : 'Интересно...', 1500);
+        } else if (card) {
+          const isOlli = card.textContent.includes('Олли');
+          say(isOlli ? 'Олли топ!' : 'Кайф!', 1600);
+        } else if (btn && btn.id !== 'catToggle') {
+          say('Мяу!', 1200);
+        }
       });
 
-      /* Реакция на поглаживание самого кота */
-      cat.addEventListener('click', (e) => {
-        e.stopPropagation();
-        triggerCatEmotion(petPhrases[Math.floor(Math.random() * petPhrases.length)], 'happy');
-        spawnFx('💖');
-      });
+      function animateCat() {
+        const now = performance.now();
+        // Мягкое следование (lerp)
+        catX += (targetX - catX) * 0.085;
+        catY += (targetY - catY) * 0.085;
+        cat.style.transform = `translate3d(${catX.toFixed(1)}px, ${catY.toFixed(1)}px, 0)`;
 
-      /* Вкл/выкл кота */
-      toggleBtn.addEventListener('click', () => {
+        if (!isSleeping && now - lastMove > 6000) {
+          isSleeping = true;
+          cat.classList.add('sleeping');
+        }
+
+        if (!isSleeping) {
+          updatePupils();
+        }
+
+        requestAnimationFrame(animateCat);
+      }
+
+      window.toggleCat = function () {
         enabled = !enabled;
         cat.classList.toggle('hidden-cat', !enabled);
-        toggleBtn.classList.toggle('off', !enabled);
-        showToast(enabled ? '🐾 Кот вернулся' : '🐾 Кот спрятан');
-      });
+        if (toggleIcon) toggleIcon.textContent = enabled ? '🐾' : '💤';
+        if (toggleBtn) toggleBtn.title = enabled ? 'Скрыть кота' : 'Показать кота';
+        showToast(enabled ? 'Кот вернулся!' : 'Кот пошёл спать');
+      };
 
-      /* Патрулирование нижней грани */
-      function walkLoop() {
-        if (enabled && !cat.classList.contains('sleeping') && !cat.classList.contains('purring')) {
-          if (pauseTimer > 0) {
-            pauseTimer--;
-            cat.classList.remove('walking');
-          } else {
-            const diff = targetX - x;
-            if (Math.abs(diff) < 8) {
-              pauseTimer = 90 + Math.floor(Math.random() * 140);
-              const maxX = Math.max(60, window.innerWidth - 110);
-              targetX = 20 + Math.random() * maxX;
-            } else {
-              const speed = 1.05;
-              x += Math.sign(diff) * speed;
-              facingLeft = diff < 0;
-              cat.classList.toggle('facing-left', facingLeft);
-              cat.classList.add('walking');
-            }
-          }
-        }
-        cat.style.transform = `translate3d(${x}px, 0, 0)`;
-        requestAnimationFrame(walkLoop);
-      }
-
-      renderNews();
-      renderProjects();
-      wakeUp();
-      walkLoop();
+      requestAnimationFrame(animateCat);
     })();
   </script>
 </body>
