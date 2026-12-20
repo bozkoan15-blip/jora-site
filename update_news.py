@@ -4,14 +4,20 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-RSS_URL = "https://www.theverge.com/rss/index.xml"
+FEEDS = [
+    {"name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "type": "atom"},
+    {"name": "TechCrunch", "url": "https://techcrunch.com/feed/", "type": "rss"},
+    {"name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/technology-lab", "type": "rss"},
+]
 OUTPUT_FILE = "news.json"
 
-STYLES = [
-    {"chip": "ИИ & Индустрия", "chipClass": "chip-blue", "emoji": "🤖", "bg": "var(--blue-container)", "color": "var(--blue)"},
-    {"chip": "Технологии", "chipClass": "chip-lavender", "emoji": "⚡", "bg": "var(--lavender-container)", "color": "var(--lavender)"},
-    {"chip": "Гаджеты", "chipClass": "chip-peach", "emoji": "📱", "bg": "var(--peach-container)", "color": "var(--peach)"},
+CATEGORY_RULES = [
+    (["ai", "openai", "anthropic", "gemini", "llm", "nvidia", "gpt", "claude", "model"], "ai", "ИИ", "chip-blue", "🤖", "var(--blue-container)", "var(--blue)"),
+    (["game", "xbox", "playstation", "nintendo", "steam", "gta", "rpg", "gaming"], "games", "Геймдев", "chip-lavender", "🎮", "var(--lavender-container)", "var(--lavender)"),
+    (["chip", "cpu", "gpu", "intel", "amd", "apple", "silicon", "robot", "hardware", "phone", "pixel", "iphone"], "hardware", "Железо", "chip-peach", "⚙️", "var(--peach-container)", "var(--peach)"),
 ]
+
+DEFAULT_CAT = ("tech", "Технологии", "chip-mint", "⚡", "var(--mint-container)", "var(--mint)")
 
 
 def clean_html(text: str) -> str:
@@ -19,45 +25,75 @@ def clean_html(text: str) -> str:
         return ""
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
-    return text[:220] + ("..." if len(text) > 220 else "")
+    return text[:200] + ("..." if len(text) > 200 else "")
 
 
-def fetch_news():
-    req = urllib.request.Request(RSS_URL, headers={"User-Agent": "JORa-NewsBot/1.0"})
+def detect_category(title: str, summary: str):
+    blob = f"{title} {summary}".lower()
+    for keywords, cat_id, label, chip_class, emoji, bg, color in CATEGORY_RULES:
+        if any(k in blob for k in keywords):
+            return cat_id, label, chip_class, emoji, bg, color
+    return DEFAULT_CAT
+
+
+def parse_feed(feed):
+    req = urllib.request.Request(feed["url"], headers={"User-Agent": "JORa-NewsBot/2.0"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         xml_data = resp.read()
 
     root = ET.fromstring(xml_data)
-    ns = {"atom": "http://www.w3.org/2005/Atom"}
-    entries = root.findall("atom:entry", ns)
-
     items = []
-    for i, entry in enumerate(entries[:3]):
-        title_el = entry.find("atom:title", ns)
-        link_el = entry.find("atom:link", ns)
-        summary_el = entry.find("atom:content", ns) or entry.find("atom:summary", ns)
 
-        title = clean_html(title_el.text if title_el is not None else "Без заголовка")
-        link = link_el.attrib.get("href", "https://www.theverge.com") if link_el is not None else "https://www.theverge.com"
-        summary = clean_html(summary_el.text if summary_el is not None else "")
-        style = STYLES[i % len(STYLES)]
+    if feed["type"] == "atom":
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        for entry in root.findall("atom:entry", ns)[:3]:
+            title_el = entry.find("atom:title", ns)
+            link_el = entry.find("atom:link", ns)
+            summary_el = entry.find("atom:content", ns) or entry.find("atom:summary", ns)
+            title = clean_html(title_el.text if title_el is not None else "Без заголовка")
+            link = link_el.attrib.get("href", "") if link_el is not None else ""
+            summary = clean_html(summary_el.text if summary_el is not None else "")
+            items.append((title, summary, link, feed["name"]))
+    else:
+        for entry in root.findall("./channel/item")[:3]:
+            title_el = entry.find("title")
+            link_el = entry.find("link")
+            desc_el = entry.find("description")
+            title = clean_html(title_el.text if title_el is not None else "Без заголовка")
+            link = (link_el.text or "").strip() if link_el is not None else ""
+            summary = clean_html(desc_el.text if desc_el is not None else "")
+            items.append((title, summary, link, feed["name"]))
 
-        items.append({
-            "id": f"news{i+1}",
-            "title": title,
-            "summary": summary or "Свежий материал с The Verge. Нажми «Читать источник», чтобы открыть полную статью.",
-            "link": link,
-            "source": "The Verge",
-            "chip": style["chip"],
-            "chipClass": style["chipClass"],
-            "emoji": style["emoji"],
-            "bg": style["bg"],
-            "color": style["color"],
-        })
+    return items
+
+
+def fetch_news():
+    collected = []
+    idx = 1
+    for feed in FEEDS:
+        try:
+            for title, summary, link, source in parse_feed(feed):
+                cat_id, chip, chip_class, emoji, bg, color = detect_category(title, summary)
+                collected.append({
+                    "id": f"news{idx}",
+                    "category": cat_id,
+                    "title": title,
+                    "summary": summary or f"Свежий материал с {source}.",
+                    "link": link,
+                    "source": source,
+                    "chip": chip,
+                    "chipClass": chip_class,
+                    "emoji": emoji,
+                    "bg": bg,
+                    "color": color,
+                })
+                idx += 1
+        except Exception as e:
+            print(f"Ошибка загрузки {feed['name']}: {e}")
 
     data = {
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "items": items,
+        "items": collected[:9],
     }
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
