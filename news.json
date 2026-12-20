@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20 08:49 UTC",
+  "updatedAt": "2026-12-20 16:00 UTC",
   "items": [
     {
       "id": "news1",
-      "title": "These are our favorite on-sale gifts you can still grab ahead of Christmas",
-      "summary": "With Christmas around the corner and Black Friday behind us, you might think you’ve missed your chance to snag a deal on a would-be holiday gift. Fortunately, that’s not the case. Many of our favorite gifts are getting s...",
-      "link": "https://www.theverge.com/gadgets/1056581/best-christmas-gifts-on-sale-last-minute-holiday-deals-2026",
-      "source": "The Verge",
+      "title": "OpenAI выпустила ИИ-агента Skydive для управления ПК на Windows",
+      "summary": "Новый инструмент умеет самостоятельно работать за компьютером пользователя, и сейчас к нему открыли временный бесплатный доступ.",
+      "link": "https://rozetked.me/",
+      "source": "Rozetked",
       "chip": "ИИ & Индустрия",
       "chipClass": "chip-blue",
       "emoji": "🤖",
@@ -15,10 +15,10 @@
     },
     {
       "id": "news2",
-      "title": "The Verge’s 2026 holiday gift guide for kids",
-      "summary": "Buying a great gift for a friend or loved one can be tricky, but kids can be even harder. Toy and game trends change far too often, and with so many age ranges and play styles to consider, finding a holiday gift that wil...",
-      "link": "https://www.theverge.com/gadgets/1056926/best-gifts-for-kids-2026",
-      "source": "The Verge",
+      "title": "В начале 2027 года Windows получит обновления для снижения расхода ОЗУ",
+      "summary": "Microsoft всерьёз взялась за оптимизацию системы, чтобы она потребляла меньше оперативной памяти.",
+      "link": "https://3dnews.ru/",
+      "source": "3DNews",
       "chip": "Технологии",
       "chipClass": "chip-lavender",
       "emoji": "⚡",
@@ -27,15 +27,51 @@
     },
     {
       "id": "news3",
-      "title": "The year AI got better, and the backlash got worse",
-      "summary": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to age...",
-      "link": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "source": "The Verge",
+      "title": "Xiaomi представила недорогой планшет Redmi Pad 3",
+      "summary": "Бюджетная новинка ориентирована на учёбу и образование и работает на проверенном процессоре.",
+      "link": "https://rozetked.me/",
+      "source": "Rozetked",
       "chip": "Гаджеты",
-      "chipClass": "chip-peach",
+      "chipClass": "chip-mint",
       "emoji": "📱",
+      "bg": "var(--mint-container)",
+      "color": "var(--mint)"
+    },
+    {
+      "id": "news4",
+      "title": "Skydance анонсировала сериал по Warcraft и фильм по Halo",
+      "summary": "Подробностей пока немного, но обе крупные игровые вселенные готовятся к новым масштабным экранизациям.",
+      "link": "https://dtf.ru/",
+      "source": "DTF",
+      "chip": "Геймдев",
+      "chipClass": "chip-peach",
+      "emoji": "🎮",
       "bg": "var(--peach-container)",
       "color": "var(--peach)"
+    },
+    {
+      "id": "news5",
+      "title": "Nvidia предложила облачным провайдерам новую модель аренды серверов",
+      "summary": "Компания сохранит право собственности на серверы за пределами США с ускорителями Vera Rubin 200 и будет получать долю с их аренды.",
+      "link": "https://3dnews.ru/",
+      "source": "3DNews",
+      "chip": "Железо",
+      "chipClass": "chip-blue",
+      "emoji": "🖥️",
+      "bg": "var(--blue-container)",
+      "color": "var(--blue)"
+    },
+    {
+      "id": "news6",
+      "title": "За 2026 год украли криптовалюты более чем на $10 млрд",
+      "summary": "По данным аналитиков Chainalysis, объём потерь вырос более чем вдвое по сравнению с 2025 годом ($4,34 млрд).",
+      "link": "https://habr.com/",
+      "source": "Habr",
+      "chip": "ИИ & Индустрия",
+      "chipClass": "chip-lavender",
+      "emoji": "🔐",
+      "bg": "var(--lavender-container)",
+      "color": "var(--lavender)"
     }
   ]
 }
