@@ -1,5 +1,22 @@
 [
   {
+    "brand": "Redmi",
+    "series": "Новинка 2026",
+    "model": "Xiaomi представила телевизоры Redmi TV A Pro 2027 — 4K, 300 Гц и Hyper…",
+    "price": "Скоро в продаже",
+    "memory": "Уточняется по анонсу",
+    "cameras": "Подробности в статье",
+    "weight": "—",
+    "colors": "Зависит от региона",
+    "colorDots": [
+      "#202124",
+      "#e8eaed",
+      "#a8c7fa"
+    ],
+    "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Redmi+New",
+    "url": "https://3dnews.ru/1153021/xiaomi-predstavila-televizori-redmi-tv-a-pro-2027-4k-300-gts-i-hyperos-4-po-tsene-ot225"
+  },
+  {
     "brand": "Apple",
     "series": "Новинка 2026",
     "model": "Apple окончательно списала iPhone 6s Plus и iPhone XS Max со счетов — …",
