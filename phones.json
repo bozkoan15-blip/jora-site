@@ -1,5 +1,22 @@
 [
   {
+    "brand": "Samsung",
+    "series": "Новинка 2026",
+    "model": "От 5K до 1100 Гц — Samsung анонсировала новое поколение QD-OLED-панеле…",
+    "price": "Скоро в продаже",
+    "memory": "Уточняется по анонсу",
+    "cameras": "Подробности в статье",
+    "weight": "—",
+    "colors": "Зависит от региона",
+    "colorDots": [
+      "#202124",
+      "#e8eaed",
+      "#a8c7fa"
+    ],
+    "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Samsung+New",
+    "url": "https://3dnews.ru/1153161/ot-5k-do-1100-gts-samsung-anonsirovala-novoe-pokolenie-qdoledpaneley-dlya-igrovih-monitorov"
+  },
+  {
     "brand": "Redmi",
     "series": "Новинка 2026",
     "model": "Xiaomi представила телевизоры Redmi TV A Pro 2027 — 4K, 300 Гц и Hyper…",
