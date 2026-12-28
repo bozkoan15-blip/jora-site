@@ -2,6 +2,40 @@
   {
     "brand": "Samsung",
     "series": "Новинка 2026",
+    "model": "Samsung обогнала Sony в гонке мобильных камер — представлен крупнейший…",
+    "price": "Скоро в продаже",
+    "memory": "Уточняется по анонсу",
+    "cameras": "Подробности в статье",
+    "weight": "—",
+    "colors": "Зависит от региона",
+    "colorDots": [
+      "#202124",
+      "#e8eaed",
+      "#a8c7fa"
+    ],
+    "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Samsung+New",
+    "url": "https://3dnews.ru/1153204/samsung-obognala-sony-v-gonke-mobilnih-kamer-predstavlen-krupneyshiy-200mp-sensor-isocell-hpu"
+  },
+  {
+    "brand": "Xiaomi",
+    "series": "Новинка 2026",
+    "model": "SpeakerLab 1.2.3: получение Root, постоянный SSH/SFTP и модификация пр…",
+    "price": "Скоро в продаже",
+    "memory": "Уточняется по анонсу",
+    "cameras": "Подробности в статье",
+    "weight": "—",
+    "colors": "Зависит от региона",
+    "colorDots": [
+      "#202124",
+      "#e8eaed",
+      "#a8c7fa"
+    ],
+    "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Xiaomi+New",
+    "url": "https://habr.com/ru/articles/1126308/?utm_source=habrahabr&utm_medium=rss&utm_campaign=1126308"
+  },
+  {
+    "brand": "Samsung",
+    "series": "Новинка 2026",
     "model": "От 5K до 1100 Гц — Samsung анонсировала новое поколение QD-OLED-панеле…",
     "price": "Скоро в продаже",
     "memory": "Уточняется по анонсу",
