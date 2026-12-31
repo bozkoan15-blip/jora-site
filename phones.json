@@ -1,5 +1,22 @@
 [
   {
+    "brand": "Apple",
+    "series": "Новинка 2026",
+    "model": "2027-й станет годом ИИ-гаджетов — OpenAI, Apple, M**a и стартапы готов…",
+    "price": "Скоро в продаже",
+    "memory": "Уточняется по анонсу",
+    "cameras": "Подробности в статье",
+    "weight": "—",
+    "colors": "Зависит от региона",
+    "colorDots": [
+      "#202124",
+      "#e8eaed",
+      "#a8c7fa"
+    ],
+    "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Apple+New",
+    "url": "https://3dnews.ru/1153311/2027y-stanet-godom-iigadgetov-openai-apple-meta-i-startapi-gotovyat-zameniteli-smartfonov"
+  },
+  {
     "brand": "Samsung",
     "series": "Новинка 2026",
     "model": "Samsung представила геймерский 57-дюймовый монитор Odyssey Neo G9 с 36…",
