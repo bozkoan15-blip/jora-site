@@ -1,5 +1,22 @@
 [
   {
+    "brand": "Google",
+    "series": "Новинка 2026",
+    "model": "Google встретила Новый год резким повышением цен на смартфоны Pixel 11",
+    "price": "Скоро в продаже",
+    "memory": "Уточняется по анонсу",
+    "cameras": "Подробности в статье",
+    "weight": "—",
+    "colors": "Зависит от региона",
+    "colorDots": [
+      "#202124",
+      "#e8eaed",
+      "#a8c7fa"
+    ],
+    "image": "https://placehold.co/600x400/1e1f20/a8c7fa?text=Google+New",
+    "url": "https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11"
+  },
+  {
     "brand": "Apple",
     "series": "Новинка 2026",
     "model": "2027-й станет годом ИИ-гаджетов — OpenAI, Apple, M**a и стартапы готов…",
